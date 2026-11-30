@@ -28,9 +28,10 @@
       const detail = product.seo_path || 'promo-detail.html?id=' + encodeURIComponent(product.id);
       const detailLabel = product.id === 'tax' ? '查看演示' : '查看详情';
       const description = product.description ? '<p>' + escape(product.description) + '</p>' : '';
+      const licenseLabel = product.license_label ? ' <span class="product-license">' + escape(product.license_label) + '</span>' : '';
       const paymentLabel = [product.price_cny + '元', product.license_label, '扫码付款'].filter(Boolean).join(' · ');
       const anchor = product.id === 'leave' ? ' id="leave-certificate"' : '';
-      return '<article class="product-card"' + anchor + ' data-product-id="' + escape(product.id) + '"><a class="product-visual" href="' + detail + '" aria-label="了解' + title + '"><span class="product-visual-label">' + (product.kind === 'service' ? 'CREATIVE SERVICE' : 'PRODUCT PREVIEW') + '</span>' + visual(product) + '</a><div class="product-heading"><h3>' + title + '</h3></div><span class="product-platform">' + escape(product.platform_label) + '</span>' + description + '<div class="product-actions"><a href="' + detail + '">' + detailLabel + ' <span aria-hidden="true">→</span></a><i aria-hidden="true"></i>' + primaryAction(product) + '<button type="button" class="purchase-link" data-payment="' + escape(product.id) + '">' + escape(paymentLabel) + ' <span aria-hidden="true">↗</span></button></div></article>';
+      return '<article class="product-card"' + anchor + ' data-product-id="' + escape(product.id) + '"><a class="product-visual" href="' + detail + '" aria-label="了解' + title + '"><span class="product-visual-label">' + (product.kind === 'service' ? 'CREATIVE SERVICE' : 'PRODUCT PREVIEW') + '</span>' + visual(product) + '</a><div class="product-heading"><h3>' + title + licenseLabel + '</h3></div><span class="product-platform">' + escape(product.platform_label) + '</span>' + description + '<div class="product-actions"><a href="' + detail + '">' + detailLabel + ' <span aria-hidden="true">→</span></a><i aria-hidden="true"></i>' + primaryAction(product) + '<button type="button" class="purchase-link" data-payment="' + escape(product.id) + '">' + escape(paymentLabel) + ' <span aria-hidden="true">↗</span></button></div></article>';
     }).join('');
     grid.classList.toggle('is-filtered', Boolean(category));
   }

@@ -159,4 +159,8 @@
       : '<div class="payment-content"><h1>该品类已无法付款</h1><a class="button button-outline" href="pay.html">查看可付款品类</a></div>';
   }
   window.MouSite = { openPayment, openContact, openImage, openDownloadNotice };
+
+  const announcement = document.createElement('script');
+  announcement.src = '/assets/site-announcement.js';
+  document.head.append(announcement);
 }());

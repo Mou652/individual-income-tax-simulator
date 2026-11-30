@@ -15,4 +15,8 @@
       }
     });
   });
+
+  const announcement = document.createElement('script');
+  announcement.src = '/assets/site-announcement.js';
+  document.head.append(announcement);
 })();
