@@ -54,7 +54,7 @@
         </div>
         <div class="site-announcement-content">
           <ul>
-            <li><strong>${copy.platforms}</strong><p>${copy.version}</p></li>
+            <li><strong>${copy.platforms}</strong><p class="site-announcement-version">${copy.version}</p></li>
             <li><strong>${copy.feature}</strong></li>
           </ul>
           <p class="site-announcement-note">${copy.note}</p>

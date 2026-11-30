@@ -109,6 +109,13 @@ html:has(.site-announcement[open]) { overflow: hidden; }
   line-height: 1.55;
 }
 
+.site-announcement-content .site-announcement-version {
+  margin-top: 5px;
+  color: #064bb1;
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .site-announcement-content .site-announcement-note { margin: 14px 0 16px; }
 
 .site-announcement .site-announcement-confirm {
