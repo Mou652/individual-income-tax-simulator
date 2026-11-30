@@ -73,7 +73,10 @@ def main():
         source = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="' + canonical + '">', source)
         source = source.replace('<body class="detail-page">', '<body class="detail-page" data-product-id="' + product['id'] + '">')
         source = source.replace('id="detailContent" hidden', 'id="detailContent"').replace('id="detailState" class=', 'id="detailState" hidden class=')
-        for field, value in [('detailTitle', product['seo_h1']), ('crumbProduct', product['title']), ('detailDescription', product['seo_description']), ('detailPrice', f"¥ {product['price_cny']} 元"), ('detailCategory', product['category'] + ' · ' + product['platform_label'])]:
+        price_text = f"¥ {product['price_cny']} 元"
+        if product.get('license_label'):
+            price_text += ' · ' + product['license_label']
+        for field, value in [('detailTitle', product['seo_h1']), ('crumbProduct', product['title']), ('detailDescription', product['seo_description']), ('detailPrice', price_text), ('detailCategory', product['category'] + ' · ' + product['platform_label'])]:
             source = set_text(source, field, value)
         source = source.replace('<article id="detailArticle" class="rich-article"></article>', '<article id="detailArticle" class="rich-article">' + article_html(product['details_doc']) + '</article>')
         if product['id'] == 'tax':

@@ -236,7 +236,7 @@
     $('#detailCategory').textContent = product.category + ' · ' + product.platform_label;
     $('#detailDescription').textContent = product.seo_description || String(product.description || '');
     $('#detailDescription').hidden = !$('#detailDescription').textContent;
-    $('#detailPrice').textContent = '¥ ' + product.price_cny + ' 元';
+    $('#detailPrice').textContent = ['¥ ' + product.price_cny + ' 元', product.license_label].filter(Boolean).join(' · ');
     $('#detailSummary').textContent = product.details_doc == null ? String(product.details || '') : '';
     $('#featureDescription').textContent = String(product.description || '');
     $('#featureDescription').hidden = !product.description;

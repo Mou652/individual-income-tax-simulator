@@ -17,8 +17,9 @@
         "category": "个税场景",
         "description": "个税界面、年度查询与收入明细演示。",
         "price_cny": 249,
+        "license_label": "永久使用",
         "platform_label": "支持安卓和 iOS",
-        "payment_note": "支持 Android 安卓和 iPhone（iOS），请按设备选择安装方式。",
+        "payment_note": "一次付费，激活后永久使用。支持 Android 安卓和 iPhone（iOS），请按设备选择安装方式。",
         "image_url": "images/demo-income.png?v=c2b1c65bb758",
         "action_type": "activation_notice",
         "action_label": "下载",
@@ -337,7 +338,7 @@
               "content": [
                 {
                   "type": "text",
-                  "text": "价格 249 元。本应用需激活码激活后使用，不支持试用。请联系 QQ 2430239942 获取激活码及安装说明。担心上当受骗，可先查看购买客户案例，再决定是否购买。"
+                  "text": "一次付费 249 元，激活后永久使用。本应用需激活码，不支持试用。请联系 QQ 2430239942 获取激活码及安装说明。担心上当受骗，可先查看购买客户案例，再决定是否购买。"
                 }
               ]
             }
@@ -513,7 +514,7 @@
       },
       {
         "question": "各品类的价格是多少？",
-        "answer": "个税 App 249 元，离职证明 79 元，图片处理 49 元。点击对应品类的扫码付款，核对品类与金额后付款。"
+        "answer": "个税 App 249 元，激活后永久使用。离职证明 79 元，图片处理 49 元。点击对应品类的扫码付款，核对品类与金额后付款。"
       },
       {
         "question": "个税 App 目前支持哪些设备？",
