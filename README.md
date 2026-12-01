@@ -1,4 +1,4 @@
-# 个人所得税模拟器 · 个税模拟器 · 个税 App 模拟器（Personal Income Tax Simulator）
+# 个人所得税模拟器 · 个税模拟器 · 个税 App 模拟器（Individual Income Tax Simulator）
 
 这款非官方个税 App 模拟器涵盖 Android（安卓）和 iPhone（iOS）演示版本，用虚构资料展示年度查询、工资薪金与收入纳税明细。
 
