@@ -376,7 +376,7 @@ window.MOU_PROMO_CONFIG = {
         "title": "离职证明",
         "category": "文档工具",
         "description": "在线填写、预览版式，按需导出 PDF。",
-        "price_cny": 79,
+        "price_cny": 50,
         "platform_label": "网页工具",
         "payment_note": "一码一份证明，首次成功导出后 24 小时内最多 3 个版本，同一版本重复下载不扣次数。",
         "image_url": "images/leave-certificate-preview.png",
@@ -404,7 +404,7 @@ window.MOU_PROMO_CONFIG = {
               "content": [
                 {
                   "type": "text",
-                  "text": "使用虚构示例填写姓名、任职单位、职务与日期，检查单页 A4 版式。价格 79 元，使用问题联系 QQ 2430239942。"
+                  "text": "使用虚构示例填写姓名、任职单位、职务与日期，检查单页 A4 版式。价格 50 元，使用问题联系 QQ 2430239942。"
                 }
               ]
             },
@@ -444,7 +444,7 @@ window.MOU_PROMO_CONFIG = {
         "seo_path": "product-leave.html",
         "seo_title": "灵活就业指导",
         "seo_h1": "离职证明在线填写与模板演示",
-        "seo_description": "离职证明演示工具：在线填写虚构示例资料，预览单页 A4 模板并按授权导出 PDF。了解离职证明模板、填写方式、导出规则与使用说明，价格 79 元，咨询 QQ 2430239942。"
+        "seo_description": "离职证明演示工具：在线填写虚构示例资料，预览单页 A4 模板并按授权导出 PDF。了解离职证明模板、填写方式、导出规则与使用说明，价格 50 元，咨询 QQ 2430239942。"
       },
       {
         "id": "image-editing",
@@ -535,7 +535,7 @@ window.MOU_PROMO_CONFIG = {
       },
       {
         "question": "各品类的价格是多少？",
-        "answer": "个税 App 179 元，激活后永久使用。离职证明 79 元，图片处理 49 元。点击对应品类的扫码付款，核对品类与金额后付款。"
+        "answer": "个税 App 179 元，激活后永久使用。离职证明 50 元，图片处理 49 元。点击对应品类的扫码付款，核对品类与金额后付款。"
       },
       {
         "question": "个税 App 目前支持哪些设备？",
