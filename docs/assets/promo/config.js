@@ -160,7 +160,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-query.png?v=677ed898ff71",
+                "src": "images/demo-query.png?v=7f92c9172996",
                 "alt": "安卓版 2026 年度查询：个人所得税、增值税及附加税费",
                 "caption": "2026 年度查询 · 安卓真机演示",
                 "width": 60,
@@ -486,7 +486,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-query.png?v=677ed898ff71",
+                "src": "images/demo-query.png?v=7f92c9172996",
                 "alt": "维护者 GitHub 高清演示素材",
                 "caption": "GitHub 演示素材参考 · 具体服务内容另行沟通",
                 "width": 60,
@@ -516,7 +516,7 @@ window.MOU_PROMO_CONFIG = {
             }
           ]
         },
-        "detail_image_url": "images/demo-query.png?v=677ed898ff71",
+        "detail_image_url": "images/demo-query.png?v=7f92c9172996",
         "seo_path": "service-image-editing.html",
         "seo_title": "灵活就业指导",
         "seo_h1": "图片处理",
@@ -565,7 +565,7 @@ window.MOU_PROMO_CONFIG = {
       "title": "收入纳税明细"
     },
     {
-      "image_url": "images/demo-query.png?v=677ed898ff71",
+      "image_url": "images/demo-query.png?v=7f92c9172996",
       "title": "年度查询"
     },
     {

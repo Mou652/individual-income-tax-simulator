@@ -33,7 +33,7 @@
   <tr><th>收入纳税明细 · 虚构示例</th><th>年度查询 · 模拟演示</th></tr>
   <tr>
     <td><img src="screenshots/income-preview.png?v=b00858e8c889" width="280" alt="个税模拟器：虚构收入汇总和月度明细"></td>
-    <td><img src="docs/images/demo-query.png?v=677ed898ff71" width="280" alt="安卓版 2026 年度查询：个人所得税、增值税及附加税费"></td>
+    <td><img src="docs/images/demo-query.png?v=7f92c9172996" width="280" alt="安卓版 2026 年度查询：个人所得税、增值税及附加税费"></td>
   </tr>
   <tr><th>安卓首页 · 模拟演示</th><th>明细详情 · 虚构示例</th></tr>
   <tr>
