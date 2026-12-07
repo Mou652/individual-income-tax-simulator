@@ -58,7 +58,7 @@ def main():
     args = parser.parse_args()
     updated = {BASE + path.lstrip('/') for path in args.changed}
     config = json.loads((ROOT / 'content/promo-site.json').read_text(encoding='utf-8'))
-    products = config['promo_content']['products']
+    products = [product for product in config['promo_content']['products'] if product['kind'] != 'bundle']
     template = (DOCS / 'promo-detail.html').read_text(encoding='utf-8')
     video_template = re.search(r'  <template id="androidDemoTemplate">\n(.*?)  </template>\n', template, flags=re.S)
     if video_template is None:

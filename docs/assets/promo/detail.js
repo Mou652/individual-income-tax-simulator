@@ -224,7 +224,7 @@
     const content = config && config.promo_content;
     const products = content && Array.isArray(content.products) ? content.products : [];
     const product = products.find(item => item && String(item.id) === id);
-    if (!product || product.enabled === false || product.enabled === 0) { state('未找到该产品，请返回产品列表选择。'); return; }
+    if (!product?.seo_path || product.enabled === false || product.enabled === 0) { state('未找到该产品，请返回产品列表选择。'); return; }
     $('#detailState').hidden = true;
     $('#detailContent').hidden = false;
     $('#brandName').textContent = $('#footerBrand').textContent = String(content.brand_name || '灵活就业指导');

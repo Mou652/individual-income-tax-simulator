@@ -101,6 +101,23 @@ body, .detail-page { background-color: #f3f6f8; background-image: var(--page-gra
 .product-visual .phone { width: 190px; }
 .product-actions .purchase-link { min-height: 38px; padding: 5px 10px; border: 1px solid #c3d5f3; border-radius: 3px; gap: 8px; font-size: 13px; white-space: nowrap; }
 .product-actions .purchase-link:hover { background: #eef5ff; border-color: var(--blue); }
+.product-bundle {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #c6d8ee;
+  border-radius: 8px;
+  background: linear-gradient(105deg, #f7fbff, #e4effd);
+  scroll-margin-top: 100px;
+}
+.product-bundle h3 { margin: 0; font-size: 20px; font-weight: 650; }
+.product-bundle p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.product-bundle .button { min-height: 44px; justify-content: center; }
 .screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .detail-price { margin-top: 12px; font-size: 29px; font-weight: 650; color: #0753d4; }
 .faq-points { padding-left: 20px; margin: 16px 0 0; font-size: 13px; color: var(--muted); line-height: 1.85; }
