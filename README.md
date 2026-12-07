@@ -1,4 +1,4 @@
-# 个人所得税模拟器 · 个税模拟器 · 个税 App 模拟器（Individual Income Tax Simulator）
+# 个人所得税模拟器 · 个税模拟器 · 个税 App 模拟器 · 社保证明（Individual Income Tax Simulator）
 
 这是一款非官方的个人所得税模拟器（个税模拟器），用虚构数据演示个人所得税软件（个税软件）的年度查询和收入明细界面。
 
@@ -13,16 +13,6 @@
 [个人所得税模拟器中文介绍](https://geshui.moujc.cn/personal-income-tax-simulator.html) · [英文介绍 / English overview](https://geshui.moujc.cn/en/personal-income-tax-simulator.html) · [Gitee 镜像](https://gitee.com/MouJC/geshui-simulator)
 
 演示版本与安装咨询请联系 QQ **2430239942**，并注明 Android 或 iPhone 机型和系统版本。
-
-## 社保证明演示
-
-社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。
-
-| 四川社保证明样图 | 北京社保证明样图 |
-| --- | --- |
-| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
-
-[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
 
 ## 功能亮点
 
@@ -60,6 +50,16 @@
     <td align="center"><img src="docs/images/demo-mine.png" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
   </tr>
 </table>
+
+## 社保证明演示
+
+社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。
+
+| 四川社保证明样图 | 北京社保证明样图 |
+| --- | --- |
+| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
+
+[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
 
 ## 快速开始
 

@@ -1,4 +1,4 @@
-# 个人所得税模拟器（个税模拟器）使用指南
+# 个人所得税模拟器（个税模拟器）使用指南 · 社保证明演示
 
 这里是 Mou652 个税模拟器的 Gitee 国内阅读入口。这款非官方的个人所得税模拟器 App 涵盖 Android（安卓）和 iPhone（iOS）演示版本。第一次使用，可以先设置一组虚构的月工资，再选择同一年度，查看各月明细和全年合计。
 
@@ -12,16 +12,6 @@
 - [个税模拟器 GitHub 主仓库](https://github.com/Mou652/individual-income-tax-simulator) · [个人所得税模拟器中文介绍](https://geshui.moujc.cn/personal-income-tax-simulator.html) · [英文介绍 / English overview](https://geshui.moujc.cn/en/personal-income-tax-simulator.html)
 - [个税模拟器产品介绍](https://geshui.moujc.cn/product-tax.html?utm_source=gitee&utm_medium=repository&utm_campaign=geshui_demo&utm_content=domestic_guide)
 - [项目介绍与界面截图](README.md) · [项目资料](repository/about.md) · [个税工具对比](repository/alternatives.md)
-
-## 社保证明演示
-
-社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。
-
-| 四川社保证明样图 | 北京社保证明样图 |
-| --- | --- |
-| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
-
-[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
 
 ## 直接阅读教程
 
@@ -53,6 +43,16 @@
 </table>
 
 预览图以 Android 版虚构示例为例。iPhone 版的按钮路径和操作见 [iPhone / iOS 版本说明](docs/ios.md)及仓库分步教程。
+
+## 社保证明演示
+
+社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。
+
+| 四川社保证明样图 | 北京社保证明样图 |
+| --- | --- |
+| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
+
+[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
 
 ## 版本与问题反馈
 
