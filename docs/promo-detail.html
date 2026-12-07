@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/promo/detail.css">
   <script defer src="assets/promo/config.js?v=20261126-dual-platform"></script>
   <link rel="stylesheet" href="assets/promo/custom.css?v=20261125-android-demo">
+  <link rel="stylesheet" href="assets/promo/demo-videos.css">
   <script defer src="assets/promo/common.js?v=20261126-dual-platform"></script>
   <script defer src="assets/promo/detail.js?v=20261126-dual-platform"></script>
 <link rel="stylesheet" href="assets/page-navigation.css">
@@ -65,12 +66,20 @@
     </div>
   </dialog>
   <template id="androidDemoTemplate">
-    <figure class="demo-video">
-      <figcaption id="androidDemoTitle">安卓录屏演示</figcaption>
-      <video controls playsinline preload="none" width="574" height="1280" poster="assets/promo/video/android-demo.jpg" src="assets/promo/video/android-demo.mp4" aria-labelledby="androidDemoTitle">
-        <a href="assets/promo/video/android-demo.mp4">打开安卓录屏演示视频</a>
-      </video>
-    </figure>
+    <div class="demo-videos">
+      <figure class="demo-video">
+        <figcaption id="androidDemoTitle">安卓录屏演示</figcaption>
+        <video controls playsinline preload="none" width="574" height="1280" poster="assets/promo/video/android-demo.jpg" src="assets/promo/video/android-demo.mp4" aria-labelledby="androidDemoTitle">
+          <a href="assets/promo/video/android-demo.mp4">打开安卓录屏演示视频</a>
+        </video>
+      </figure>
+      <figure class="demo-video">
+        <figcaption id="iosDemoTitle">iOS 录屏演示</figcaption>
+        <video controls playsinline preload="none" width="720" height="1564" poster="assets/promo/video/ios-demo.jpg" src="assets/promo/video/ios-demo.mp4" aria-labelledby="iosDemoTitle">
+          <a href="assets/promo/video/ios-demo.mp4">打开 iOS 录屏演示视频</a>
+        </video>
+      </figure>
+    </div>
   </template>
   <noscript><p class="container">请开启 JavaScript 查看产品介绍，或<a href="guides/">阅读现有使用教程</a>。咨询 QQ：2430239942。</p></noscript>
 </body>

@@ -62,7 +62,7 @@ def main():
     template = (DOCS / 'promo-detail.html').read_text(encoding='utf-8')
     video_template = re.search(r'  <template id="androidDemoTemplate">\n(.*?)  </template>\n', template, flags=re.S)
     if video_template is None:
-        raise ValueError('详情模板缺少安卓录屏演示')
+        raise ValueError('详情模板缺少录屏演示')
     demo_video = ''.join('        ' + line for line in video_template[1].splitlines(keepends=True))
     template = template.replace(video_template[0], '')
     for product in products:
@@ -84,6 +84,8 @@ def main():
                 '<div class="detail-visual" id="detailVisual" aria-label="产品界面示意"></div>',
                 '<div class="detail-visual has-demo-video" id="detailVisual">\n' + demo_video + '          </div>',
             )
+        else:
+            source = source.replace('  <link rel="stylesheet" href="assets/promo/demo-videos.css">\n', '')
         source = source.replace('请开启 JavaScript 查看产品介绍，或', '产品介绍可直接阅读；开启 JavaScript 可使用图片预览及咨询按钮，也可')
         entity = {'@type': 'SoftwareApplication' if product['id'] == 'tax' else 'Service', '@id': canonical + '#product', 'name': product['seo_h1'], 'description': product['seo_description'], 'url': canonical, 'image': BASE + product['image_url'], 'offers': {'@type': 'Offer', 'price': product['price_cny'], 'priceCurrency': 'CNY', 'url': canonical}}
         if product['id'] == 'tax':
