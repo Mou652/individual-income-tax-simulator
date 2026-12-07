@@ -1,4 +1,4 @@
-# 个人所得税模拟器（个税模拟器）使用指南 · 社保证明演示
+# 个人所得税模拟器（个税模拟器）使用指南 · 社保证明演示 · 离职证明演示
 
 这里是 Mou652 个税模拟器的 Gitee 国内阅读入口。这款非官方的个人所得税模拟器 App 涵盖 Android（安卓）和 iPhone（iOS）演示版本。第一次使用，可以先设置一组虚构的月工资，再选择同一年度，查看各月明细和全年合计。
 
@@ -53,6 +53,14 @@
 | ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
 
 [查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
+
+## 离职证明演示
+
+可填写虚构资料，预览标准离职证明版式，按授权导出 PDF。
+
+<img src="docs/images/leave-certificate-preview.png" width="360" alt="标准离职证明样图">
+
+[查看离职证明详情](https://geshui.moujc.cn/product-leave.html) · [打开离职证明工具](https://geshui.moujc.cn/leave-certificate/editor.html)
 
 ## 版本与问题反馈
 

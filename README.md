@@ -1,4 +1,4 @@
-# 个人所得税模拟器 · 个税模拟器 · 个税 App 模拟器 · 社保证明（Individual Income Tax Simulator）
+# 个人所得税模拟器 · 个税模拟器 · 个税 App 模拟器 · 社保证明 · 离职证明（Individual Income Tax Simulator）
 
 这是一款非官方的个人所得税模拟器（个税模拟器），用虚构数据演示个人所得税软件（个税软件）的年度查询和收入明细界面。
 
@@ -60,6 +60,14 @@
 | ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
 
 [查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
+
+## 离职证明演示
+
+可填写虚构资料，预览标准离职证明版式，按授权导出 PDF。
+
+<img src="docs/images/leave-certificate-preview.png" width="360" alt="标准离职证明样图">
+
+[查看离职证明详情](https://geshui.moujc.cn/product-leave.html) · [打开离职证明工具](https://geshui.moujc.cn/leave-certificate/editor.html)
 
 ## 快速开始
 
