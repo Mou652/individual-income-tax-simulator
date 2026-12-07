@@ -371,6 +371,92 @@ window.MOU_PROMO_CONFIG = {
         "seo_description": "Mou652 个税模拟器提供个人所得税 App 界面教学。用虚构资料演示年度查询、收入纳税明细和月度工资薪金，查看安卓和 iPhone 安装指南、资料设置及手机录屏教程。"
       },
       {
+        "id": "social-insurance",
+        "kind": "document",
+        "title": "社保证明",
+        "category": "文档工具",
+        "filter_label": "社保证明",
+        "description": "在线选择地区，填写并预览社保参保证明。",
+        "price_cny": 120,
+        "platform_label": "网页工具",
+        "payment_note": "一码对应一个地区模板。首次成功导出后 24 小时内最多 3 个版本，同一版本重复下载不扣次数。",
+        "image_url": "images/social-insurance-sichuan.png",
+        "image_alt": "四川社保证明样图",
+        "action_type": "link",
+        "action_url": "https://geshui.moujc.cn/social-insurance/editor.html",
+        "action_label": "打开工具",
+        "enabled": true,
+        "details_doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "四川与北京社保证明样图"
+                }
+              ],
+              "attrs": {
+                "level": 2
+              }
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "四川样图展示参保基本情况和历年缴费明细，北京样图展示单位变动记录和五险缴费明细。点击图片可放大。"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "src": "images/social-insurance-sichuan.png",
+                "alt": "四川社保证明样图",
+                "caption": "四川社保证明样图 · 虚构资料",
+                "textAlign": "center"
+              }
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "src": "images/social-insurance-beijing.png",
+                "alt": "北京社保证明样图",
+                "caption": "北京社保证明样图 · 虚构资料",
+                "textAlign": "center"
+              }
+            },
+            {
+              "type": "heading",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "预览与导出"
+                }
+              ],
+              "attrs": {
+                "level": 3
+              }
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "进入工具后选择地区，可填写虚构资料或点击「填充示例」查看带水印预览。导出需激活码，价格 120 元。"
+                }
+              ]
+            }
+          ]
+        },
+        "seo_path": "product-social-insurance.html",
+        "seo_title": "灵活就业指导",
+        "seo_h1": "社保证明演示工具",
+        "seo_description": "在线预览社保参保证明版式，查看四川和北京样图。使用虚构资料填写参保与缴费明细，按授权导出 PDF，价格 120 元。"
+      },
+      {
         "id": "leave",
         "kind": "document",
         "title": "离职证明",
@@ -535,7 +621,7 @@ window.MOU_PROMO_CONFIG = {
       },
       {
         "question": "各品类的价格是多少？",
-        "answer": "个税 App 179 元，激活后永久使用。离职证明 50 元，图片处理 49 元。点击对应品类的扫码付款，核对品类与金额后付款。"
+        "answer": "个税 App 179 元，激活后永久使用。社保证明 120 元，离职证明 50 元，图片处理 49 元。点击对应品类的扫码付款，核对品类与金额后付款。"
       },
       {
         "question": "个税 App 目前支持哪些设备？",

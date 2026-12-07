@@ -14,6 +14,16 @@
 
 演示版本与安装咨询请联系 QQ **2430239942**，并注明 Android 或 iPhone 机型和系统版本。
 
+## 社保证明演示
+
+社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。
+
+| 四川社保证明样图 | 北京社保证明样图 |
+| --- | --- |
+| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
+
+[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
+
 ## 功能亮点
 
 | 演示内容 | 操作入口与结果 |

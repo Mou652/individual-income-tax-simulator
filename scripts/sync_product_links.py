@@ -12,7 +12,11 @@ DOCS = ROOT / 'docs'
 
 def navigation(active):
     """生成可直接跳转的产品切换入口"""
-    items = [('tax', '/', '个税模拟器'), ('leave', '/leave-certificate/', '离职证明')]
+    items = [
+        ('tax', '/', '个税模拟器'),
+        ('social', '/social-insurance/editor.html', '社保证明'),
+        ('leave', '/leave-certificate/', '离职证明'),
+    ]
     links = []
     for key, href, label in items:
         current = ' aria-current="true"' if key == active else ''

@@ -223,7 +223,7 @@
     if (imageTrigger) closeImage();
     const content = config && config.promo_content;
     const products = content && Array.isArray(content.products) ? content.products : [];
-    const product = ['tax', 'leave', 'image-editing'].includes(id) ? products.find(item => item && String(item.id) === id) : null;
+    const product = products.find(item => item && String(item.id) === id);
     if (!product || product.enabled === false || product.enabled === 0) { state('未找到该产品，请返回产品列表选择。'); return; }
     $('#detailState').hidden = true;
     $('#detailContent').hidden = false;
@@ -250,7 +250,7 @@
       ? [['沟通需求', '先联系 QQ 2430239942 确认素材与制作需求。'], ['扫码付款', '确认品类后支付 ' + product.price_cny + ' 元。'], ['制作与交付', '发送付款凭证，按沟通结果制作与交付。']]
       : product.id === 'tax'
         ? [['选择设备', '支持 Android 安卓和 iPhone（iOS）。请按设备选择对应的安装方式。'], ['扫码付款', '购买个税 App，付款金额 ' + product.price_cny + ' 元。'], ['获取激活码', '联系 QQ 2430239942 获取激活码及安装说明。']]
-        : [['打开网页工具', '填写示例资料并预览版式。'], ['扫码付款', '购买离职证明，付款金额 ' + product.price_cny + ' 元。'], ['确认并导出', '按网页说明完成授权与 PDF 保存。']];
+        : [['打开网页工具', '填写示例资料并预览版式。'], ['扫码付款', '购买' + product.title + '，付款金额 ' + product.price_cny + ' 元。'], ['确认并导出', '按网页说明完成授权与 PDF 保存。']];
     const stepBox = $('.detail-steps');
     stepBox.replaceChildren();
     steps.forEach((step, index) => {

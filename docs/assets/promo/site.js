@@ -11,7 +11,8 @@
     const src = escape(product.image_url);
     const title = escape(product.title);
     if (product.kind === 'tax' || product.kind === 'service') return '<div class="phone" aria-hidden="true"><div class="phone-screen"><img class="custom-screen" src="' + src + '" alt="' + title + '高清预览"></div><span class="island"></span></div>';
-    return '<img class="product-cover ' + (product.kind === 'document' ? 'is-document' : 'is-service') + '" src="' + src + '" alt="' + title + '高清展示图" loading="lazy">';
+    const alt = escape(product.image_alt || product.title + '高清展示图');
+    return '<img class="product-cover ' + (product.kind === 'document' ? 'is-document' : 'is-service') + '" src="' + src + '" alt="' + alt + '" loading="lazy">';
   }
 
   function primaryAction(product) {
@@ -21,9 +22,11 @@
   }
 
   function renderProducts(category) {
-    const categories = ['', ...new Set(products.map(product => product.category))];
+    const categories = ['', ...new Set(products.flatMap(product =>
+      product.filter_label ? [product.filter_label, product.category] : [product.category]
+    ))];
     filters.innerHTML = categories.map(item => '<button type="button" data-category="' + escape(item) + '" aria-pressed="' + (category === item) + '">' + escape(item || '全部品类') + '</button>').join('');
-    grid.innerHTML = products.filter(product => !category || category === product.category).map(product => {
+    grid.innerHTML = products.filter(product => !category || category === product.category || category === product.filter_label).map(product => {
       const title = escape(product.title);
       const detail = product.seo_path || 'promo-detail.html?id=' + encodeURIComponent(product.id);
       const detailLabel = product.id === 'tax' ? '查看演示' : '查看详情';

@@ -13,6 +13,16 @@
 - [个税模拟器产品介绍](https://geshui.moujc.cn/product-tax.html?utm_source=gitee&utm_medium=repository&utm_campaign=geshui_demo&utm_content=domestic_guide)
 - [项目介绍与界面截图](README.md) · [项目资料](repository/about.md) · [个税工具对比](repository/alternatives.md)
 
+## 社保证明演示
+
+社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。
+
+| 四川社保证明样图 | 北京社保证明样图 |
+| --- | --- |
+| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
+
+[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
+
 ## 直接阅读教程
 
 下列文档和图片都保存在仓库内。在 Gitee 打开本页时，点击即可在 Gitee 阅读对应内容。
