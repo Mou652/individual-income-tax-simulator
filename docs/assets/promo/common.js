@@ -62,7 +62,7 @@
       : '';
     return '<div class="payment-preview"><strong>' + socialPreview.title + '</strong><p>' + socialPreview.message + '</p>'
       + '<div class="payment-preview-links"><a href="' + escape(socialPreview.url) + '" target="_blank" rel="noopener">预览社保证明 ↗</a>' + detailLink + '</div>'
-      + '</div><button class="button button-primary" type="button" data-confirm-payment-preview>已确认，查看收款码</button>';
+      + '</div>';
   }
 
   function paymentMarkup(product, pageMode) {
@@ -74,13 +74,12 @@
       + '<div class="payment-choices" role="group" aria-label="选择付款品类">' + choices + '</div>'
       + '<div class="payment-summary"><span>' + escape(product.title) + '</span><strong><small>¥</small>' + product.price_cny + '<small>元</small></strong></div>'
       + paymentPreviewMarkup(product)
-      + '<div class="payment-details"' + (product.requires_social_preview ? ' hidden' : '') + '>'
       + '<p class="payment-methods"><span>支持信用卡</span><i aria-hidden="true"></i><span>花呗付款</span></p>'
-      + '<figure class="payment-code" tabindex="-1"><img class="payment-qr" src="' + qrUrl + '" width="688" height="688" alt="' + escape(product.title) + '收款二维码，付款金额 ' + product.price_cny + ' 元"><figcaption>长按保存收款码 · 打开支付宝扫一扫</figcaption></figure>'
+      + '<figure class="payment-code"><img class="payment-qr" src="' + qrUrl + '" width="688" height="688" alt="' + escape(product.title) + '收款二维码，付款金额 ' + product.price_cny + ' 元"><figcaption>长按保存收款码 · 打开支付宝扫一扫</figcaption></figure>'
       + '<p class="payment-followup"><strong>付款后联系 QQ ' + QQ + '<br>发送付款截图</strong></p>'
       + '<p class="payment-product-note ' + (product.id === 'tax' ? 'is-platform-note' : '') + '">' + escape(product.payment_note) + '</p>'
       + '<div class="payment-actions"><a class="button button-primary" href="' + qrUrl + '" download="灵活就业指导-支付宝收款码.png">保存收款码 ↓</a><button class="button button-outline" type="button" data-contact>联系 QQ</button></div>'
-      + '<p class="payment-note">请核对所选品类，并按上方金额付款</p></div></div>';
+      + '<p class="payment-note">请核对所选品类，并按上方金额付款</p></div>';
   }
 
   function selectedProduct(id) {
@@ -152,12 +151,6 @@
       else openPayment(product.id);
       const scope = page || dialog;
       [...scope.querySelectorAll('[data-payment-choice]')].find(button => button.dataset.paymentChoice === product.id)?.focus({ preventScroll: true });
-    }
-    else if (target.matches('[data-confirm-payment-preview]')) {
-      const details = target.closest('.payment-content').querySelector('.payment-details');
-      target.remove();
-      details.hidden = false;
-      details.querySelector('.payment-code').focus();
     }
     else if (target.matches('[data-copy-qq]')) { event.preventDefault(); copyQQ(); }
     else if (target.matches('[data-zoom-image]')) {
