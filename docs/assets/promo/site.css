@@ -1813,6 +1813,32 @@ dialog::backdrop {
     padding-bottom: 32px;
   }
 }
+.payment-preview {
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #ebd3a4;
+  border-radius: 8px;
+  background: #fff8e9;
+  color: #624814;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.payment-content .payment-preview {
+  margin: 12px 0;
+}
+.payment-preview-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+}
+.payment-preview-links a {
+  color: #0753d4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media(prefers-reduced-motion:reduce) {
   html {
     scroll-behavior: auto;

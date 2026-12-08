@@ -3,6 +3,11 @@
   const QQ = '2430239942';
   const config = window.MOU_PROMO_CONFIG || {};
   const products = (config.promo_content?.products || []).filter(product => product.enabled !== false);
+  const socialPreview = {
+    url: products.find(product => product.id === 'social-insurance')?.action_url,
+    title: '付款前请先预览社保证明',
+    message: '请在工具里选择所需地区，查看证明样式。确认地区和样式都符合需求后再付款。'
+  };
   const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
   const scriptBase = new URL('.', document.currentScript.src);
   const qrUrl = new URL('payment-qr.png', scriptBase).href;
@@ -50,11 +55,32 @@
     open('<p class="eyebrow">ACTIVATION</p><h2 id="mouDialogTitle">本应用需激活码使用</h2><p class="dialog-description activation-description">本应用需激活码激活后使用，<strong>不支持试用</strong>。激活码及安装说明请联系 QQ 获取。</p><p class="activation-case-note">担心上当受骗，可先<a class="activation-case-link" href="customer-cases.html" target="_blank" rel="noopener noreferrer">查看客户案例 <span aria-hidden="true">↗</span></a>，再决定是否购买。</p><p class="platform-notice">支持 Android 安卓和 iPhone（iOS），请按设备选择安装方式。</p><p class="contact-value">' + QQ + '</p><div class="dialog-actions"><button class="button button-primary" type="button" data-copy-qq>复制 QQ 号码</button><button class="button button-outline" type="button" data-contact>联系 QQ</button></div>');
   }
 
+  function paymentPreviewMarkup(product) {
+    if (!product.requires_social_preview) return '';
+    const detailLink = product.detail_path
+      ? '<a href="' + escape(product.detail_path) + '" target="_blank" rel="noopener">查看套餐详情</a>'
+      : '';
+    return '<div class="payment-preview"><strong>' + socialPreview.title + '</strong><p>' + socialPreview.message + '</p>'
+      + '<div class="payment-preview-links"><a href="' + escape(socialPreview.url) + '" target="_blank" rel="noopener">预览社保证明 ↗</a>' + detailLink + '</div>'
+      + '</div><button class="button button-primary" type="button" data-confirm-payment-preview>已确认，查看收款码</button>';
+  }
+
   function paymentMarkup(product, pageMode) {
     const heading = pageMode ? 'h1 id="paymentTitle"' : 'h2 id="mouDialogTitle"';
     const closingHeading = pageMode ? 'h1' : 'h2';
     const choices = products.map(item => '<button type="button" data-payment-choice="' + escape(item.id) + '" aria-pressed="' + (item.id === product.id) + '"><span>' + escape(item.title) + '</span><strong>' + item.price_cny + ' 元</strong></button>').join('');
-    return '<div class="payment-content" data-selected-product="' + escape(product.id) + '"><p class="eyebrow">ALIPAY · 扫码付款</p><' + heading + '>选择品类，扫码付款</' + closingHeading + '><div class="payment-choices" role="group" aria-label="选择付款品类">' + choices + '</div><div class="payment-summary"><span>' + escape(product.title) + '</span><strong><small>¥</small>' + product.price_cny + '<small>元</small></strong></div><p class="payment-methods"><span>支持信用卡</span><i aria-hidden="true"></i><span>花呗付款</span></p><figure class="payment-code"><img class="payment-qr" src="' + qrUrl + '" width="688" height="688" alt="' + escape(product.title) + '收款二维码，付款金额 ' + product.price_cny + ' 元"><figcaption>长按保存收款码 · 打开支付宝扫一扫</figcaption></figure><p class="payment-followup"><strong>付款后联系 QQ ' + QQ + '<br>发送付款截图</strong></p><p class="payment-product-note ' + (product.id === 'tax' ? 'is-platform-note' : '') + '">' + escape(product.payment_note) + '</p><div class="payment-actions"><a class="button button-primary" href="' + qrUrl + '" download="灵活就业指导-支付宝收款码.png">保存收款码 ↓</a><button class="button button-outline" type="button" data-contact>联系 QQ</button></div><p class="payment-note">请核对所选品类，并按上方金额付款</p></div>';
+    return '<div class="payment-content" data-selected-product="' + escape(product.id) + '">'
+      + '<p class="eyebrow">ALIPAY · 扫码付款</p><' + heading + '>选择品类，扫码付款</' + closingHeading + '>'
+      + '<div class="payment-choices" role="group" aria-label="选择付款品类">' + choices + '</div>'
+      + '<div class="payment-summary"><span>' + escape(product.title) + '</span><strong><small>¥</small>' + product.price_cny + '<small>元</small></strong></div>'
+      + paymentPreviewMarkup(product)
+      + '<div class="payment-details"' + (product.requires_social_preview ? ' hidden' : '') + '>'
+      + '<p class="payment-methods"><span>支持信用卡</span><i aria-hidden="true"></i><span>花呗付款</span></p>'
+      + '<figure class="payment-code" tabindex="-1"><img class="payment-qr" src="' + qrUrl + '" width="688" height="688" alt="' + escape(product.title) + '收款二维码，付款金额 ' + product.price_cny + ' 元"><figcaption>长按保存收款码 · 打开支付宝扫一扫</figcaption></figure>'
+      + '<p class="payment-followup"><strong>付款后联系 QQ ' + QQ + '<br>发送付款截图</strong></p>'
+      + '<p class="payment-product-note ' + (product.id === 'tax' ? 'is-platform-note' : '') + '">' + escape(product.payment_note) + '</p>'
+      + '<div class="payment-actions"><a class="button button-primary" href="' + qrUrl + '" download="灵活就业指导-支付宝收款码.png">保存收款码 ↓</a><button class="button button-outline" type="button" data-contact>联系 QQ</button></div>'
+      + '<p class="payment-note">请核对所选品类，并按上方金额付款</p></div></div>';
   }
 
   function selectedProduct(id) {
@@ -127,6 +153,12 @@
       const scope = page || dialog;
       [...scope.querySelectorAll('[data-payment-choice]')].find(button => button.dataset.paymentChoice === product.id)?.focus({ preventScroll: true });
     }
+    else if (target.matches('[data-confirm-payment-preview]')) {
+      const details = target.closest('.payment-content').querySelector('.payment-details');
+      target.remove();
+      details.hidden = false;
+      details.querySelector('.payment-code').focus();
+    }
     else if (target.matches('[data-copy-qq]')) { event.preventDefault(); copyQQ(); }
     else if (target.matches('[data-zoom-image]')) {
       const zoomed = target.classList.toggle('is-zoomed');
@@ -158,7 +190,7 @@
       ? paymentMarkup(product, true)
       : '<div class="payment-content"><h1>该品类已无法付款</h1><a class="button button-outline" href="pay.html">查看可付款品类</a></div>';
   }
-  window.MouSite = { openPayment, openContact, openImage, openDownloadNotice };
+  window.MouSite = { openPayment, openContact, openImage, openDownloadNotice, socialPreview };
 
   const announcement = document.createElement('script');
   announcement.src = '/assets/site-announcement.js';

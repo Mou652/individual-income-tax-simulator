@@ -379,6 +379,7 @@ window.MOU_PROMO_CONFIG = {
         "description": "在线选择地区，填写并预览社保参保证明。",
         "price_cny": 120,
         "platform_label": "网页工具",
+        "requires_social_preview": true,
         "payment_note": "一码对应一个地区模板。首次成功导出后 24 小时内最多 3 个版本，同一版本重复下载不扣次数。",
         "image_url": "images/social-insurance-sichuan.png",
         "image_alt": "四川社保证明样图",
@@ -614,7 +615,92 @@ window.MOU_PROMO_CONFIG = {
         "title": "大满贯",
         "description": "个税 App + 社保证明 + 离职证明",
         "price_cny": 288,
-        "payment_note": "套餐包含个税 App、社保证明和离职证明。"
+        "platform_label": "组合套餐",
+        "detail_path": "promo-detail.html?id=grand-slam",
+        "image_url": "images/social-insurance-sichuan.png",
+        "image_alt": "四川社保证明样图",
+        "requires_social_preview": true,
+        "payment_note": "套餐包含个税 App、社保证明和离职证明。",
+        "details_doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "套餐包含什么"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "个税 App",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "product-tax.html"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " · 安卓和 iOS 界面演示，激活后永久使用。"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "社保证明",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "product-social-insurance.html"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " · 按地区预览参保证明样式，激活码对应一个地区模板。"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "离职证明",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "product-leave.html"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": " · 在线填写、预览版式，按授权导出 PDF。"
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "faqs": [

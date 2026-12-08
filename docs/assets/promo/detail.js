@@ -40,11 +40,19 @@
     box.append(back);
   }
   function renderActions(product) {
+    const preview = product.requires_social_preview ? window.MouSite.socialPreview : null;
+    const actionUrl = preview?.url || (product.action_type === 'link' ? product.action_url : '');
     for (const selector of ['#heroActions', '#mobileActions']) {
       const box = $(selector);
       box.replaceChildren();
-      const action = element(product.action_type === 'link' ? 'a' : 'button', 'button button-primary', product.action_label);
-      if (product.action_type === 'link') action.href = assetUrl(product.action_url);
+      if (preview && selector === '#heroActions') {
+        const notice = element('div', 'payment-preview');
+        notice.id = 'detailPaymentPreview';
+        notice.append(element('strong', '', preview.title), element('p', '', preview.message));
+        box.append(notice);
+      }
+      const action = element(actionUrl ? 'a' : 'button', 'button button-primary', preview ? '预览社保证明' : product.action_label);
+      if (actionUrl) action.href = assetUrl(actionUrl);
       else {
         action.type = 'button';
         if (product.action_type === 'activation_notice') action.dataset.downloadNotice = '';
@@ -55,6 +63,7 @@
       payment.type = 'button';
       payment.dataset.payment = String(product.id);
       payment.setAttribute('aria-label', '扫码付款 · ' + product.title);
+      if (preview) payment.setAttribute('aria-describedby', 'detailPaymentPreview');
       box.append(payment);
       if (selector === '#heroActions') {
         const contact = element('button', 'button button-outline', '联系 QQ');
@@ -64,6 +73,7 @@
       }
       if (selector === '#mobileActions') box.hidden = false;
     }
+    if (preview) $('.nav-purchase').dataset.payment = product.id;
   }
   function renderImage(src, alt, className) {
     const button = element('button', 'detail-image-trigger');
@@ -130,7 +140,7 @@
     if (!isTax) imageSlots.unshift([hero, 'detail-hero-image']);
     for (const [box, imageClass] of imageSlots) {
       if (src) {
-        box.replaceChildren(renderImage(src, product.title, imageClass));
+        box.replaceChildren(renderImage(src, product.image_alt || product.title, imageClass));
         continue;
       }
       const phone = element('div', 'detail-phone');
@@ -224,7 +234,8 @@
     const content = config && config.promo_content;
     const products = content && Array.isArray(content.products) ? content.products : [];
     const product = products.find(item => item && String(item.id) === id);
-    if (!product?.seo_path || product.enabled === false || product.enabled === 0) { state('未找到该产品，请返回产品列表选择。'); return; }
+    const detailPath = product?.seo_path || product?.detail_path;
+    if (!detailPath || product.enabled === false || product.enabled === 0) { state('未找到该产品，请返回产品列表选择。'); return; }
     $('#detailState').hidden = true;
     $('#detailContent').hidden = false;
     $('#brandName').textContent = $('#footerBrand').textContent = String(content.brand_name || '灵活就业指导');
@@ -233,24 +244,26 @@
     document.querySelectorAll('.detail-page .brand-logo').forEach(image => { image.src = logo; });
     $('#detailTitle').textContent = product.seo_h1 || String(product.title || 'App 产品');
     $('#crumbProduct').textContent = String(product.title || 'App 产品');
-    $('#detailCategory').textContent = product.category + ' · ' + product.platform_label;
+    $('#detailCategory').textContent = [product.category, product.platform_label].filter(Boolean).join(' · ');
     $('#detailDescription').textContent = product.seo_description || String(product.description || '');
     $('#detailDescription').hidden = !$('#detailDescription').textContent;
     $('#detailPrice').textContent = ['¥ ' + product.price_cny + ' 元', product.license_label].filter(Boolean).join(' · ');
     $('#detailSummary').textContent = product.details_doc == null ? String(product.details || '') : '';
-    $('#featureDescription').textContent = String(product.description || '');
+    $('#featureDescription').textContent = product.kind === 'bundle' ? product.image_alt : String(product.description || '');
     $('#featureDescription').hidden = !product.description;
-    document.title = product.seo_title || String(content.brand_name || '灵活就业指导');
+    document.title = product.seo_title || product.title + ' · ' + (content.brand_name || '灵活就业指导');
     document.querySelector('meta[name="description"]').content = product.seo_description || String(product.description || '');
-    document.querySelector('link[rel="canonical"]').href = 'https://geshui.moujc.cn/' + product.seo_path;
+    document.querySelector('link[rel="canonical"]').href = 'https://geshui.moujc.cn/' + detailPath;
     renderVisual(product, allowBlob);
     renderArticle(product, allowBlob);
-    renderActions(product, config);
+    renderActions(product);
     const steps = product.kind === 'service'
       ? [['沟通需求', '先联系 QQ 2430239942 确认素材与制作需求。'], ['扫码付款', '确认品类后支付 ' + product.price_cny + ' 元。'], ['制作与交付', '发送付款凭证，按沟通结果制作与交付。']]
       : product.id === 'tax'
         ? [['选择设备', '支持 Android 安卓和 iPhone（iOS）。请按设备选择对应的安装方式。'], ['扫码付款', '购买个税 App，付款金额 ' + product.price_cny + ' 元。'], ['获取激活码', '联系 QQ 2430239942 获取激活码及安装说明。']]
-        : [['打开网页工具', '填写示例资料并预览版式。'], ['扫码付款', '购买' + product.title + '，付款金额 ' + product.price_cny + ' 元。'], ['确认并导出', '按网页说明完成授权与 PDF 保存。']];
+        : product.requires_social_preview
+          ? [['预览社保证明', '选择所需地区，确认模板样式。'], ['确认后付款', '符合需求后再支付 ' + product.price_cny + ' 元。'], ['联系 QQ', '发送付款截图，获取激活码与使用说明。']]
+          : [['打开网页工具', '填写示例资料并预览版式。'], ['扫码付款', '购买' + product.title + '，付款金额 ' + product.price_cny + ' 元。'], ['确认并导出', '按网页说明完成授权与 PDF 保存。']];
     const stepBox = $('.detail-steps');
     stepBox.replaceChildren();
     steps.forEach((step, index) => {
