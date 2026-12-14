@@ -6,6 +6,8 @@
 }
 
 .demo-videos {
+  /* 让播放器位于详情页的装饰圆环上方 */
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
   gap: 16px;
