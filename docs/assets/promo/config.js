@@ -5,7 +5,7 @@ window.MOU_PROMO_CONFIG = {
     "brand_name": "灵活就业指导",
     "brand_tagline": "CAREER & TOOLS",
     "logo_url": "assets/promo/logo.svg",
-    "hero_title": "多款就业助力 App，供你选择。",
+    "hero_title": "个人所得税模拟器",
     "contact_title": "找到适合你的工具与服务。",
     "contact_description": "了解产品功能，或咨询安装、激活与素材需求。",
     "footer_note": "非官方演示工具 · QQ 2430239942",
@@ -538,8 +538,8 @@ window.MOU_PROMO_CONFIG = {
         "kind": "service",
         "title": "图片处理",
         "category": "图片服务",
-        "description": "",
-        "price_cny": 49,
+        "description": "各种入职图片均可处理",
+        "price_cny": 50,
         "platform_label": "材料图处理 · 收入明细 · 缴纳记录 · 资产证明 · 报表凭证",
         "payment_note": "请先联系 QQ 发送原图并确认修改需求，付款后发送付款凭证。",
         "image_url": "images/demo-income.png?v=c2b1c65bb758",
@@ -566,7 +566,7 @@ window.MOU_PROMO_CONFIG = {
               "content": [
                 {
                   "type": "text",
-                  "text": "材料图处理 · 收入明细 · 缴纳记录 · 资产证明 · 报表凭证。图片处理 49 元，支持演示图片的清晰度调整、裁剪排版、隐私打码和色彩调整。请先联系 QQ 2430239942，发送原图并说明用途和需要修改的地方。"
+                  "text": "材料图处理 · 收入明细 · 缴纳记录 · 资产证明 · 报表凭证。各种入职图片均可处理，价格为 50 元。支持演示图片的清晰度调整、裁剪排版、隐私打码和色彩调整。请先联系 QQ 2430239942，发送原图并说明用途和需要修改的地方。"
                 }
               ]
             },
@@ -607,7 +607,7 @@ window.MOU_PROMO_CONFIG = {
         "seo_path": "service-image-editing.html",
         "seo_title": "灵活就业指导",
         "seo_h1": "图片处理",
-        "seo_description": "处理材料图、收入明细、缴纳记录、资产证明和报表凭证等演示图片，支持清晰度调整、裁剪排版、隐私打码和色彩调整。图片处理 49 元，先联系 QQ 2430239942 发送原图，说明用途和修改要求。"
+        "seo_description": "处理材料图、收入明细、缴纳记录、资产证明和报表凭证等演示图片，支持清晰度调整、裁剪排版、隐私打码和色彩调整。各种入职图片均可处理，价格为 50 元。先联系 QQ 2430239942 发送原图，说明用途和修改要求。"
       },
       {
         "id": "grand-slam",
@@ -715,7 +715,7 @@ window.MOU_PROMO_CONFIG = {
       },
       {
         "question": "各品类的价格是多少？",
-        "answer": "个税 App 179 元，激活后永久使用。社保证明 120 元，离职证明 50 元，图片处理 49 元。大满贯套餐 288 元，包含个税 App、社保证明和离职证明。点击对应品类的扫码付款，核对品类与金额后付款。"
+        "answer": "个税 App 179 元，激活后永久使用。社保证明 120 元，离职证明 50 元，图片处理 50 元。大满贯套餐 288 元，包含个税 App、社保证明和离职证明。点击对应品类的扫码付款，核对品类与金额后付款。"
       },
       {
         "question": "个税 App 目前支持哪些设备？",

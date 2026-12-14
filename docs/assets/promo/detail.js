@@ -73,7 +73,7 @@
       }
       if (selector === '#mobileActions') box.hidden = false;
     }
-    if (preview) $('.nav-purchase').dataset.payment = product.id;
+    $('.nav-purchase').dataset.payment = product.id;
   }
   function renderImage(src, alt, className) {
     const button = element('button', 'detail-image-trigger');

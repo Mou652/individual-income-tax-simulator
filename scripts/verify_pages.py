@@ -239,8 +239,15 @@ def main():
     assert json.loads(shipped.removeprefix('window.MOU_PROMO_CONFIG = ').rstrip(';\n')) == promo, 'Product config is out of sync'
     products = promo['promo_content']['products']
     assert [(item['id'], item['price_cny']) for item in products] == [
-        ('tax', 179), ('social-insurance', 120), ('leave', 50), ('image-editing', 49), ('grand-slam', 288),
+        ('tax', 179), ('social-insurance', 120), ('leave', 50), ('image-editing', 50), ('grand-slam', 288),
     ], 'Product order or prices differ'
+    homepage = trees[DOCS / 'index.html']
+    assert homepage.find('h1')[0].text().strip() == promo['promo_content']['hero_title']
+    assert homepage.find(id='leave-certificate'), 'Missing leave certificate entry'
+    assert len(homepage.find('video')) == 2, 'Missing device recordings'
+    payment_fallback = trees[DOCS / 'pay.html'].find(id='paymentPageContent')[0].text()
+    for product in products:
+        assert f"{product['title']} {product['price_cny']}元" in payment_fallback, product['id']
     assert promo['promo_content']['faqs'][0]['question'] == '注意事项', 'Usage notice must be the first FAQ'
     assert all((DOCS / urlsplit(item['image_url']).path).is_file() for item in products if item['kind'] != 'bundle'), 'Product preview is missing'
     assert len(trees[DOCS / 'customer-cases.html'].find('article', **{'class': 'case-card'})) == 9, 'Customer cases are incomplete'

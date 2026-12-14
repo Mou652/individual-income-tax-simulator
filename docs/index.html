@@ -12,12 +12,10 @@
   <meta name="description" content="Mou652 个税模拟器使用虚构资料演示年度查询、工资薪金和收入纳税明细。查看安卓和 iPhone 安装与激活说明、演示资料设置和界面参考。项目为非官方教学演示。">
   <title>个人所得税模拟器 · 个税 App 模拟器｜安卓与 iOS 安装及界面演示</title>
   <link rel="icon" type="image/svg+xml" href="assets/promo/logo.svg">
-  <link rel="stylesheet" href="assets/promo/site.css?v=20260923-purchase">
-  <link rel="stylesheet" href="assets/promo/custom.css?v=20261207-bundle">
-  <link rel="stylesheet" href="assets/promo/demo-videos.css">
-  <script defer src="assets/promo/config.js?v=20261207-bundle"></script>
-  <script defer src="assets/promo/common.js?v=20261126-dual-platform"></script>
-  <script defer src="assets/promo/site.js?v=20261207-bundle"></script>
+  <link rel="stylesheet" href="assets/promo/home.css?v=20261214">
+  <script defer src="assets/promo/config.js?v=20261214"></script>
+  <script defer src="assets/promo/site.js?v=20261214"></script>
+  <script defer src="assets/site-announcement.js"></script>
   <link rel="canonical" href="https://geshui.moujc.cn/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="个人所得税模拟器 · 个税 App 模拟器｜安卓与 iOS 安装及界面演示">
@@ -26,69 +24,278 @@
   <meta property="og:image" content="https://geshui.moujc.cn/images/demo-home.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://geshui.moujc.cn/#website", "name": "灵活就业指导", "alternateName": ["个人所得税模拟", "Geshui Simulator"], "url": "https://geshui.moujc.cn/", "inLanguage": "zh-CN", "publisher": {"@id": "https://geshui.moujc.cn/#maintainer"}}, {"@type": "Person", "@id": "https://geshui.moujc.cn/#maintainer", "name": "Mou652", "url": "https://geshui.moujc.cn/", "sameAs": ["https://github.com/Mou652/individual-income-tax-simulator", "https://gitee.com/MouJC/geshui-simulator"]}, {"@type": "CollectionPage", "@id": "https://geshui.moujc.cn/#page", "name": "个人所得税模拟器 · 个税 App 模拟器｜安卓与 iOS 安装及界面演示", "url": "https://geshui.moujc.cn/", "description": "Mou652 个税模拟器使用虚构资料演示年度查询、工资薪金和收入纳税明细。查看安卓和 iPhone 安装与激活说明、演示资料设置和界面参考。项目为非官方教学演示。", "isPartOf": {"@id": "https://geshui.moujc.cn/#website"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "个税模拟器与个人所得税 App 演示", "url": "https://geshui.moujc.cn/product-tax.html"}, {"@type": "ListItem", "position": 2, "name": "社保证明演示工具", "url": "https://geshui.moujc.cn/product-social-insurance.html"}, {"@type": "ListItem", "position": 3, "name": "离职证明在线填写与模板演示", "url": "https://geshui.moujc.cn/product-leave.html"}, {"@type": "ListItem", "position": 4, "name": "图片处理", "url": "https://geshui.moujc.cn/service-image-editing.html"}, {"@type": "ListItem", "position": 5, "name": "大满贯", "url": "https://geshui.moujc.cn/#grand-slam"}]}}]}</script>
 </head>
-<body>
-  <a class="skip-link" href="#products">跳到 产品与服务</a>
-  <header class="site-header home-header">
-    <div class="nav-inner container">
-      <a class="brand" href="#top" aria-label="返回首页"><img class="brand-logo" src="assets/promo/logo.svg" alt=""><span><strong data-text="brand_name">灵活就业指导</strong><small data-text="brand_tagline">CAREER & TOOLS</small></span></a>
-      <nav id="mainNav" aria-label="主导航"><a href="customer-cases.html" target="_blank" rel="noopener noreferrer">购买客户案例 <span class="nav-external" aria-hidden="true">↗</span></a><a href="#products">产品与服务</a><a href="#screenshots">功能演示</a><a href="install_guide.html">安装指南</a><div class="nav-faq-links"><a href="#faq">常见问题</a><a class="repo-link" href="https://github.com/Mou652/individual-income-tax-simulator" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 项目" title="GitHub"><img src="assets/promo/github.svg" width="20" height="20" alt=""></a><a class="repo-link" href="https://gitee.com/MouJC/geshui-simulator" target="_blank" rel="noopener noreferrer" aria-label="查看 Gitee 项目" title="Gitee"><img src="assets/promo/gitee.svg" width="20" height="20" alt=""></a></div></nav>
-      <div class="header-actions"><button class="button nav-purchase" type="button" data-payment aria-label="扫码付款"><span><span class="header-action-wide">扫码</span>付款</span> <span class="header-action-wide" aria-hidden="true">↗</span></button><button class="button button-outline nav-contact" type="button" data-contact aria-label="联系我们"><span>联系<span class="header-action-wide">我们</span></span> <span class="header-action-wide" aria-hidden="true">↗</span></button></div>
+<body id="top" class="home">
+  <a class="skip-link" href="#products">跳到产品与服务</a>
+  <header>
+    <div class="wrap head">
+      <a class="brand" href="#top">
+        <img src="assets/promo/logo.svg" alt="" width="33" height="33" />
+        灵活就业指导
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#products">产品与价格</a>
+        <a href="#demo">功能演示</a>
+        <a href="https://geshui.moujc.cn/customer-cases.html" target="_blank" rel="noopener noreferrer">
+          客户案例
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </a>
+        <button data-act="guide">安装指南</button>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="head-side">
+        <a class="git" href="https://github.com/Mou652/individual-income-tax-simulator" target="_blank" rel="noopener noreferrer">
+          <img src="assets/promo/github.svg" width="22" height="22" alt="GitHub 项目" />
+        </a>
+        <button type="button" class="pay-button header-pay" aria-haspopup="dialog" data-act="pay:0" data-payment="tax" aria-label="扫码付款">
+          扫码付款
+        </button>
+        <button class="contact" data-act="contact" aria-label="联系我们">
+          <span>
+            联系<span class="wide-contact">我们</span>
+          </span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </button>
+        <button class="menu" data-act="menu" aria-label="打开导航">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 8h18M3 16h18" /></svg>
+        </button>
+      </div>
     </div>
   </header>
-  <main id="top">
-    <aside class="home-disclaimer container" aria-labelledby="disclaimerTitle">
-      <h2 id="disclaimerTitle">免责声明 · 仅供代码学习与技术交流</h2>
-      <p>本项目为非官方界面教学演示，所用资料均为虚构，不连接真实税务系统，与税务机关及官方 App 无关联。页面、截图与录屏不代表真实申报记录或纳税凭证；真实申报、退税及纳税记录查询，请使用官方渠道。</p>
+  <main>
+    <aside class="disclaimer" aria-labelledby="disclaimer-title">
+      <div class="wrap">
+        <h2 id="disclaimer-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 11v5m0-9v.3" /></svg>
+          免责声明 · 仅供代码学习与技术交流
+        </h2>
+        <p>
+          本项目为非官方教学演示，资料均为虚构，不连接真实税务系统，与税务机关及官方 App
+          无关联。页面、截图与录屏不代表真实申报记录或纳税凭证。申报、退税及纳税记录查询请使用官方渠道。
+        </p>
+      </div>
     </aside>
-    <section class="hero-intro container" aria-labelledby="heroTitle">
-      <div><h1 id="heroTitle" data-text="hero_title">多款就业助力 App，<br>供你选择。</h1></div>
-      <div class="hero-actions"><a class="button button-primary" href="#products">浏览全部 App <span aria-hidden="true">↗</span></a><a class="text-link" href="#guide">查看安装指南 <span aria-hidden="true">→</span></a></div>
-    </section>
-    <section id="products" class="products-section container" aria-labelledby="productsTitle">
-      <div class="section-heading"><div><h2 id="productsTitle">找到适合你的那一款</h2><p>查看 App 介绍与界面，再决定下载。</p></div><div class="filters" id="productFilters" role="group" aria-label="按使用场景筛选"></div></div>
-      <p id="configStatus" class="status-notice" role="status" hidden></p>
-      <div id="productGrid" class="product-grid" aria-live="polite">
-        <p class="loading-note">个税模拟器、社保证明和离职证明在线工具。版本与使用咨询 QQ：2430239942。<a href="product-tax.html">查看个税 App 演示</a> · <a href="product-social-insurance.html">了解社保证明</a> · <a id="leave-certificate" href="product-leave.html">了解离职证明</a></p>
-        <article class="product-bundle" id="grand-slam" data-product-id="grand-slam">
-          <div><h3>大满贯</h3><p>个税 App + 社保证明 + 离职证明</p></div>
-          <a class="button button-primary" href="pay.html?product=grand-slam">288元 · 扫码付款</a>
-        </article>
-      </div>
-    </section>
-    <section id="screenshots" class="screenshots-section container" aria-labelledby="screenshotsTitle">
-      <div class="section-heading"><div><h2 id="screenshotsTitle">功能演示</h2><p>观看安卓或 iOS 录屏，点击截图可放大。</p></div></div>
-      <div class="demo-layout">
-        <div class="demo-videos">
-          <figure class="demo-video">
-            <figcaption id="androidDemoTitle">安卓录屏演示</figcaption>
-            <video controls playsinline preload="none" width="574" height="1280" poster="assets/promo/video/android-demo.jpg" src="assets/promo/video/android-demo.mp4" aria-labelledby="androidDemoTitle">
-              <a href="assets/promo/video/android-demo.mp4">打开安卓录屏演示视频</a>
-            </video>
-          </figure>
-          <figure class="demo-video">
-            <figcaption id="iosDemoTitle">iOS 录屏演示</figcaption>
-            <video controls playsinline preload="none" width="720" height="1564" poster="assets/promo/video/ios-demo.jpg" src="assets/promo/video/ios-demo.mp4" aria-labelledby="iosDemoTitle">
-              <a href="assets/promo/video/ios-demo.mp4">打开 iOS 录屏演示视频</a>
-            </video>
-          </figure>
+    <section class="feature">
+      <div class="wrap split">
+        <div class="intro">
+          <div class="eyebrow">
+            <i></i>
+            Android &nbsp; / &nbsp; iOS
+          </div>
+          <h1>个人所得税模拟器</h1>
+          <p>
+            从年度查询到每一笔收入明细，
+            <br />
+            在手机上演示个税 App 的操作流程。
+          </p>
+          <div class="actions">
+            <a href="#demo" class="btn primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 4.8a1.1 1.1 0 0 1 1.7-.9l12 7.2a1.05 1.05 0 0 1 0 1.8l-12 7.2a1.1 1.1 0 0 1-1.7-.9z" /></svg>
+              观看演示
+            </a>
+            <button class="btn secondary" data-act="guide">
+              安装指南
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13" /></svg>
+            </button>
+          </div>
         </div>
-        <div id="preview"><div id="screenshotGrid" class="screenshot-grid"></div></div>
+        <div class="pair">
+          <button class="device d1" data-act="zoom:0:0" aria-label="查看首页截图">
+            <span class="phone"><img src="images/demo-home.png" alt="个税首页演示" /></span>
+          </button>
+          <button class="device d2" data-act="zoom:0:2" aria-label="查看收入明细截图">
+            <span class="phone"><img src="images/demo-income.png" alt="收入纳税明细演示" /></span>
+          </button>
+        </div>
       </div>
     </section>
-    <section id="guide" class="guide-section" aria-labelledby="guideTitle"><div class="container guide-layout" id="guides"><div><p class="eyebrow">GET STARTED</p><h2 id="guideTitle">从选择到使用，<br>每一步都清楚。</h2></div><div class="guide-steps"><a href="#products"><span class="step-number">01</span><strong>选择品类</strong><p>查看介绍与价格，选择适合的品类。</p><span aria-hidden="true">→</span></a><a href="install_guide.html"><span class="step-number">02</span><strong>安装与使用</strong><p>了解激活码、设备与使用说明。</p><span aria-hidden="true">↗</span></a><button data-payment="tax"><span class="step-number">03</span><strong>扫码付款</strong><p>核对品类与金额，付款后联系 QQ。</p><span aria-hidden="true">→</span></button></div></div></section>
-    <section id="faq" class="faq-section container" aria-labelledby="faqTitle"><div><p class="eyebrow">GOOD TO KNOW</p><h2 id="faqTitle">你可能还想了解</h2></div><div id="faqList" class="faq-list"></div></section>
-    <section id="contact" class="contact-banner wide-container"><div><h2 data-text="contact_title">找到你的下一款 App。</h2><p data-text="contact_description">了解产品功能，或咨询安装与使用问题。</p></div><button class="button button-white" data-contact><span id="contactLabel">联系咨询</span><span aria-hidden="true">→</span></button></section>
-    <section class="container guide-section" aria-labelledby="taxGuideTitle">
+    <section class="wrap grid-section" id="products">
+      <div class="section-line">
+        <h2>产品与服务</h2>
+        <a href="#demo" class="text-action">
+          功能演示
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+      <div id="productGrid">
+        <p class="fallback-links">
+          <a href="product-tax.html">个税 App</a>
+          <a href="product-social-insurance.html">社保证明</a>
+          <a id="leave-certificate" href="product-leave.html">离职证明</a>
+          <a href="service-image-editing.html">图片处理</a>
+          <a id="grand-slam" href="pay.html?product=grand-slam">大满贯套餐</a>
+          <a href="pay.html">扫码付款</a>
+        </p>
+      </div>
+    </section>
+    <section class="wrap media-section" id="demo">
+      <div class="section-line">
+        <h2>功能演示</h2>
+        <a class="text-action" href="#screenshots">
+          查看截图
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
+      </div>
+      <div class="recordings">
+        <figure class="film film-android">
+          <figcaption>
+            <div class="film-title">
+              <h3>安卓录屏</h3>
+              <time>00:38</time>
+            </div>
+            <button class="film-expand" data-act="fullscreen" aria-label="全屏查看安卓录屏">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg>
+            </button>
+            <button class="play-inline" data-act="recording" aria-label="播放安卓录屏">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 4.8a1.1 1.1 0 0 1 1.7-.9l12 7.2a1.05 1.05 0 0 1 0 1.8l-12 7.2a1.1 1.1 0 0 1-1.7-.9z" /></svg>
+              播放录屏
+            </button>
+          </figcaption>
+          <video
+            playsinline
+            controls
+            preload="metadata"
+            poster="assets/promo/video/android-demo.jpg"
+            aria-label="安卓操作录屏"
+            src="assets/promo/video/android-demo.mp4"
+          ></video>
+        </figure>
+        <figure class="film film-ios">
+          <figcaption>
+            <div class="film-title">
+              <h3>iOS 录屏</h3>
+              <time>00:30</time>
+            </div>
+            <button class="film-expand" data-act="fullscreen" aria-label="全屏查看iOS 录屏">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg>
+            </button>
+            <button class="play-inline" data-act="recording" aria-label="播放iOS 录屏">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 4.8a1.1 1.1 0 0 1 1.7-.9l12 7.2a1.05 1.05 0 0 1 0 1.8l-12 7.2a1.1 1.1 0 0 1-1.7-.9z" /></svg>
+              播放录屏
+            </button>
+          </figcaption>
+          <video
+            playsinline
+            controls
+            preload="metadata"
+            poster="assets/promo/video/ios-demo.jpg"
+            aria-label="iOS 操作录屏"
+            src="assets/promo/video/ios-demo.mp4"
+          ></video>
+        </figure>
+      </div>
+      <div id="screenshots">
+        <div class="section-line">
+          <h3 id="preview">界面截图</h3>
+          <span>点击图片可放大</span>
+        </div>
+        <div class="screens" id="screenshotGrid"></div>
+      </div>
+    </section>
+    <section id="guide" class="wrap purchase-guide">
+      <h2 id="guides">购买与使用</h2>
+      <div class="buy-steps">
+        <a href="#products">
+          <small>01</small>
+          <span>
+            <b>选择品类</b>
+            查看产品介绍和价格
+          </span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </a>
+        <button data-act="guide">
+          <small>02</small>
+          <span>
+            <b>安装与使用</b>
+            了解设备和激活方式
+          </span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </button>
+        <button type="button" class="guide-pay" aria-haspopup="dialog" data-act="pay:0" data-payment="tax" aria-label="选择品类并扫码付款">
+          <small>03</small>
+          <span>
+            <b>扫码付款</b>
+            核对金额，付款后联系 QQ
+          </span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </button>
+      </div>
+    </section>
+    <section class="wrap support" id="faq">
+      <div>
+        <h2>常见问题</h2>
+        <button type="button" class="text-action" data-act="contact">
+          联系咨询
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </button>
+      </div>
+      <div class="qa" id="faqList"></div>
+    </section>
+    <section class="wrap resources" aria-labelledby="taxGuideTitle">
       <h2 id="taxGuideTitle">个税模拟器与个人所得税 App 演示指南</h2>
-      <p>先准备虚构的姓名、单位和月度记录，再演示如何选择年度和所得类型、查看收入合计和单笔工资薪金。录制操作教程时，可以用手机系统录屏把查询条件和结果连起来。</p>
-      <p><a href="product-tax.html">个税模拟器功能与界面</a> · <a href="personal-income-tax-simulator.html">个人所得税模拟器是什么</a> · <a href="install_guide.html">安卓与 iOS 安装及激活说明</a> · <a href="guides/configure-demo-data.html">演示资料设置</a> · <a href="guides/income-details-demo.html">收入纳税明细演示</a> · <a href="guides/screen-record.html">个税界面录屏教程</a> · <a href="/en/personal-income-tax-simulator.html" lang="en">English project overview</a></p>
-      <p>还提供<a href="product-social-insurance.html">社保证明演示</a>、<a href="product-leave.html">离职证明模板预览与 PDF 导出</a>和<a href="service-image-editing.html">图片处理</a>。</p>
+      <p>
+        先准备虚构的姓名、单位和月度记录，再演示如何选择年度和所得类型、查看收入合计和单笔工资薪金。录制操作教程时，可以用手机系统录屏把查询条件和结果连起来。
+      </p>
+      <p>
+        <a href="product-tax.html">个税模拟器功能与界面</a>
+        ·
+        <a href="personal-income-tax-simulator.html">个人所得税模拟器是什么</a>
+        ·
+        <a href="install_guide.html">安卓与 iOS 安装及激活说明</a>
+        ·
+        <a href="guides/configure-demo-data.html">演示资料设置</a>
+        ·
+        <a href="guides/income-details-demo.html">收入纳税明细演示</a>
+        ·
+        <a href="guides/screen-record.html">个税界面录屏教程</a>
+        ·
+        <a href="/en/personal-income-tax-simulator.html" lang="en">English project overview</a>
+      </p>
+      <p>
+        还提供
+        <a href="product-social-insurance.html">社保证明演示</a>
+        、
+        <a href="product-leave.html">离职证明模板预览与 PDF 导出</a>
+        和
+        <a href="service-image-editing.html">图片处理</a>
+        。
+      </p>
       <p>本项目为非官方界面教学演示，使用虚构资料，不连接真实税务系统；真实申报、退税和纳税记录请使用官方渠道。</p>
     </section>
   </main>
-  <footer class="container site-footer home-footer"><a class="brand" href="#top"><img class="brand-logo" src="assets/promo/logo.svg" alt=""><span><strong data-text="brand_name">灵活就业指导</strong><small data-text="brand_tagline">CAREER & TOOLS</small></span></a><nav aria-label="页脚导航"><a href="guides/">使用教程</a><a href="#products">产品与服务</a><a href="#guide">安装指南</a><a href="#faq">常见问题</a><button data-contact>联系我们</button></nav><p class="footer-meta"><span data-text="footer_note">独立开发的模拟与演示 App</span><small>© <span id="year"></span> <span data-text="brand_name">灵活就业指导</span></small></p></footer>
-
-
-  <noscript><div class="noscript-message">请开启浏览器的 JavaScript 以查看产品和下载入口。你也可以先查看<a href="install_guide.html">安装指南</a>或<a href="guides/">使用教程</a>，<a href="pay.html">查看扫码付款</a>，联系 QQ：2430239942。</div></noscript>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footline">
+        <a class="brand" href="#top">
+          <img src="assets/promo/logo.svg" alt="" width="33" height="33" />
+          灵活就业指导
+        </a>
+        <button type="button" data-act="contact">
+          QQ 2430239942
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </button>
+      </div>
+      <nav aria-label="页脚导航">
+        <a href="guides/">使用教程</a>
+        <a href="#products">产品与服务</a>
+        <a href="install_guide.html">安装指南</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://github.com/Mou652/individual-income-tax-simulator" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://gitee.com/MouJC/geshui-simulator" target="_blank" rel="noopener noreferrer">Gitee</a>
+      </nav>
+      <p>本项目为非官方教学演示，与税务机关及官方 App 无关联。页面、截图、录屏和模板仅用于学习与技术交流，不能作为真实申报记录或凭证。</p>
+    </div>
+  </footer>
+  <dialog id="sheet" aria-labelledby="title"></dialog>
+  <noscript>
+    <div class="noscript-message">
+      请开启浏览器的 JavaScript 以查看产品和下载入口。你也可以先查看
+      <a href="install_guide.html">安装指南</a>
+      或
+      <a href="guides/">使用教程</a>
+      ，
+      <a href="pay.html">查看扫码付款</a>
+      ，联系 QQ：2430239942。
+    </div>
+  </noscript>
 </body>
 </html>

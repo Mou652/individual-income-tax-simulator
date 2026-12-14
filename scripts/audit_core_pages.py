@@ -110,7 +110,9 @@ def main():
     map_checks = {
         'xml_txt_same_urls': sitemap_urls == plain.splitlines(),
         'unique_urls': len(sitemap_urls) == len(set(sitemap_urls)),
-        'robots_declares_both': set(robots.site_maps() or []) == {BASE + '/sitemap.xml', BASE + '/sitemap.txt'},
+        'robots_declares_sitemaps': set(robots.site_maps() or []) == {
+            BASE + '/sitemap.xml', BASE + '/sitemap.txt', BASE + '/leave-certificate-sitemap.xml',
+        },
     }
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(lambda page: audit_page(page, args.live, robots, sitemap_urls), config['pages']))
