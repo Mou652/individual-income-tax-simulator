@@ -95,8 +95,15 @@
     `<a class="${cls}" href="${to}" target="_blank" rel="noopener noreferrer">${txt}</a>`;
   const price = (p) => `<strong class="price"><small>¥</small>${p.price}</strong>`;
   const notice = `<div class="note">${ic('info', 15)}非官方教学演示，使用虚构资料，不连接真实税务系统</div>`;
+  // 产品封面和大图复用截图区的带版本地址
+  function imageSrc(file) {
+    const path = 'images/' + file;
+    const shot = config.phone_images.find((entry) => entry.image_url.split('?')[0] === path);
+    return escapeText(shot?.image_url || path);
+  }
+
   function paperPhone(n) {
-    return `<span class="phone"><img src="images/${items[0].assets[n]}" alt="${items[0].captions[n]}演示"></span>`;
+    return `<span class="phone"><img src="${imageSrc(items[0].assets[n])}" alt="${items[0].captions[n]}演示"></span>`;
   }
   // 产品封面直接引用演示界面和文档样张
   function productArt(i) {
@@ -407,7 +414,7 @@
       n = p.assets.length;
     popup(
       p.captions[s],
-      `<div class="picture"><img src="images/${p.assets[s]}" alt="${p.captions[s]}"></div><div class="viewer-foot">${n > 1 ? act('zoom:' + i + ':' + ((s + n - 1) % n), ic('prev'), 'round', '上一张') : ''}<span>非官方演示 · 虚构资料</span>${n > 1 ? act('zoom:' + i + ':' + ((s + 1) % n), ic('next'), 'round', '下一张') : ''}</div>`,
+      `<div class="picture"><img src="${imageSrc(p.assets[s])}" alt="${p.captions[s]}"></div><div class="viewer-foot">${n > 1 ? act('zoom:' + i + ':' + ((s + n - 1) % n), ic('prev'), 'round', '上一张') : ''}<span>非官方演示 · 虚构资料</span>${n > 1 ? act('zoom:' + i + ':' + ((s + 1) % n), ic('next'), 'round', '下一张') : ''}</div>`,
       'viewer',
     );
   }
