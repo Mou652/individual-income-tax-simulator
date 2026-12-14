@@ -12,9 +12,9 @@
   <meta name="description" content="Mou652 个税模拟器使用虚构资料演示年度查询、工资薪金和收入纳税明细。查看安卓和 iPhone 安装与激活说明、演示资料设置和界面参考。项目为非官方教学演示。">
   <title>个人所得税模拟器 · 个税 App 模拟器｜安卓与 iOS 安装及界面演示</title>
   <link rel="icon" type="image/svg+xml" href="assets/promo/logo.svg">
-  <link rel="stylesheet" href="assets/promo/home.css?v=20261214">
+  <link rel="stylesheet" href="assets/promo/home.css?v=20261214-nav">
   <script defer src="assets/promo/config.js?v=20261214"></script>
-  <script defer src="assets/promo/site.js?v=20261214-2"></script>
+  <script defer src="assets/promo/site.js?v=20261214-nav"></script>
   <script defer src="assets/site-announcement.js"></script>
   <link rel="canonical" href="https://geshui.moujc.cn/">
   <meta property="og:type" content="website">
@@ -33,14 +33,44 @@
         灵活就业指导
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <a href="#products">产品与价格</a>
-        <a href="#demo">功能演示</a>
+        <a href="#products">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          产品与价格
+        </a>
+        <a href="#demo">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M10 8.5 16 12l-6 3.5Z" fill="currentColor" stroke="none" />
+          </svg>
+          功能演示
+        </a>
         <a href="https://geshui.moujc.cn/customer-cases.html" target="_blank" rel="noopener noreferrer">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 4h6v6m0-6L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+          </svg>
           客户案例
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13" /></svg>
         </a>
-        <button data-act="guide">安装指南</button>
-        <a href="#faq">常见问题</a>
+        <button type="button" data-act="guide" aria-haspopup="dialog">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3" />
+          </svg>
+          安装指南
+        </button>
+        <a href="#faq">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4c-1 .6-1.6 1.1-1.6 2.2m0 3h.01" />
+          </svg>
+          常见问题
+        </a>
+        <a class="nav-purchase-guide" href="#guide">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 7h15L21 19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2L4.5 7Z M8.5 10V6a3.5 3.5 0 1 1 7 0v4" />
+          </svg>
+          购买与使用
+        </a>
       </nav>
       <div class="head-side">
         <a class="git" href="https://github.com/Mou652/individual-income-tax-simulator" target="_blank" rel="noopener noreferrer">
@@ -50,13 +80,8 @@
           扫码付款
         </button>
         <button class="contact" data-act="contact" aria-label="联系我们">
-          <span>
-            联系<span class="wide-contact">我们</span>
-          </span>
+          联系我们
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 19 19 5M6 5h13v13" /></svg>
-        </button>
-        <button class="menu" data-act="menu" aria-label="打开导航">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 8h18M3 16h18" /></svg>
         </button>
       </div>
     </div>

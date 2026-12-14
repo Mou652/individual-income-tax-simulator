@@ -10,7 +10,6 @@
     plus: 'M4 12h16M12 4v16',
     minus: 'M4 12h16',
     close: 'm5 5 14 14M19 5 5 19',
-    menu: 'M3 8h18M3 16h18',
     info: 'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 11v5m0-9v.3',
     zoom: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
     play: 'M6 4.8a1.1 1.1 0 0 1 1.7-.9l12 7.2a1.05 1.05 0 0 1 0 1.8l-12 7.2a1.1 1.1 0 0 1-1.7-.9z',
@@ -22,7 +21,6 @@
 
   const config = window.MOU_PROMO_CONFIG;
   const content = config.promo_content;
-  const nav = $('.main-nav').innerHTML;
   const dlg = $('#sheet');
   function escapeText(value) {
     const element = document.createElement('span');
@@ -448,9 +446,6 @@
         break;
       case 'paid':
         afterPayment(i);
-        break;
-      case 'menu':
-        popup('导航', `<nav class="mobile-links">${nav}<a href="#guide">购买与使用</a></nav>`);
         break;
       case 'guide':
         popup(
