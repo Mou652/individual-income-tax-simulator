@@ -36,7 +36,7 @@
 | 对外文件 | 带模拟说明并检查过身份和通知的最终图片 | 演示截图不能作为收入证明或纳税记录 |
 
 
-![个税模拟器的本机虚构示例画面，非官方模拟演示](https://geshui.moujc.cn/images/demo-income.png)
+![个税模拟器的本机虚构示例画面，非官方模拟演示](https://geshui.moujc.cn/images/demo-income.png?v=8f595ae81713)
 
 ## 常见问题
 

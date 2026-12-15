@@ -24,13 +24,13 @@
 
 查询页里勾选了某个类型，并不代表已经生成该类型的记录。列表能否显示内容，还取决于本机是否保存了相应的演示数据。
 
-<p align="center"><img src="../images/demo-query.png?v=7f92c9172996" width="320" alt="安卓收入纳税明细查询页：2026 年，选择个人所得税与增值税及附加税费"></p>
+<p align="center"><img src="../images/demo-query.png?v=f227ca1e5a2c" width="320" alt="安卓收入纳税明细查询页：2026 年，选择个人所得税与增值税及附加税费"></p>
 
 ## 第四步：查询并阅读汇总
 
 点击“查询”进入收入纳税明细列表。先停留在顶部，查看收入合计与预扣税额合计，再逐条浏览月份。
 
-<p align="center"><img src="../images/demo-income.png" width="320" alt="个税模拟器收入纳税明细列表：收入合计、预扣税额合计与月度记录，数值为演示数据"></p>
+<p align="center"><img src="../images/demo-income.png?v=8f595ae81713" width="320" alt="个税模拟器收入纳税明细列表：收入合计、预扣税额合计与月度记录，数值为演示数据"></p>
 
 | 展示字段 | 讲解时关注什么 |
 | --- | --- |

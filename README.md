@@ -34,9 +34,9 @@
     <th align="center">明细详情 · 安卓虚构示例</th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/income-preview.png?v=b00858e8c889" width="300" alt="个税模拟器：收入汇总与月度收入列表，数值为演示数据"></td>
-    <td align="center"><img src="docs/images/demo-query.png?v=7f92c9172996" width="300" alt="安卓版 2026 年度查询：个人所得税、增值税及附加税费"></td>
-    <td align="center"><img src="docs/images/android-income-detail.png?v=5ccd43504874" width="300" alt="安卓个税模拟器：虚构收入纳税明细详情"></td>
+    <td align="center"><img src="screenshots/income-preview.png?v=8f595ae81713" width="300" alt="个税模拟器：收入汇总与月度收入列表，数值为演示数据"></td>
+    <td align="center"><img src="docs/images/demo-query.png?v=f227ca1e5a2c" width="300" alt="安卓版 2026 年度查询：个人所得税、增值税及附加税费"></td>
+    <td align="center"><img src="docs/images/android-income-detail.png?v=01101f3e5470" width="300" alt="安卓个税模拟器：虚构收入纳税明细详情"></td>
   </tr>
 </table>
 
@@ -46,8 +46,8 @@
     <th align="center">我的 · 模拟演示</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/demo-home.png?v=ffacd70dc6c0" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
-    <td align="center"><img src="docs/images/demo-mine.png" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
+    <td align="center"><img src="docs/images/demo-home.png?v=1ad857338a3e" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
+    <td align="center"><img src="docs/images/demo-mine.png?v=e714858744a0" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
   </tr>
 </table>
 

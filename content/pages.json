@@ -2210,7 +2210,7 @@
       ]
     ],
     "table": null,
-    "image": "demo-query.png?v=7f92c9172996",
+    "image": "demo-query.png?v=f227ca1e5a2c",
     "image_size": [1084, 2412],
     "audience": "demo"
   },
@@ -2404,7 +2404,8 @@
       ]
     ],
     "table": null,
-    "image": "demo-income.png",
+    "image": "demo-income.png?v=8f595ae81713",
+    "image_size": [1084, 2412],
     "audience": "demo"
   },
   {
@@ -2458,7 +2459,8 @@
       ]
     ],
     "table": null,
-    "image": "demo-income.png",
+    "image": "demo-income.png?v=8f595ae81713",
+    "image_size": [1084, 2412],
     "audience": "demo"
   },
   {

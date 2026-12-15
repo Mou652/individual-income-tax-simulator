@@ -30,7 +30,7 @@
 | 月份与记录数 | 保存后用于逐笔核对的月度列表 | 改完资料后旧结果页不一定立即反映新查询 |
 
 
-![个税模拟器的本机虚构示例画面，非官方模拟演示](https://geshui.moujc.cn/images/demo-income.png)
+![个税模拟器的本机虚构示例画面，非官方模拟演示](https://geshui.moujc.cn/images/demo-income.png?v=8f595ae81713)
 
 ## 常见问题
 

@@ -17,7 +17,7 @@
 | 明细页截图 | 收入汇总与月度记录 | 展示查询结果结构 |
 | 连续录屏 | 从首页进入查询，再浏览明细 | 制作操作教程与产品演示 |
 
-<p align="center"><img src="../images/demo-home.png" width="320" alt="个税模拟器首页：收入纳税明细入口与底部导航，模拟演示画面"></p>
+<p align="center"><img src="../images/demo-home.png?v=1ad857338a3e" width="320" alt="个税模拟器首页：收入纳税明细入口与底部导航，模拟演示画面"></p>
 
 ## 个税模拟器怎么截图？
 

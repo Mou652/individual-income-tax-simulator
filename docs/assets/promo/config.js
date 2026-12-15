@@ -20,7 +20,7 @@ window.MOU_PROMO_CONFIG = {
         "license_label": "永久使用",
         "platform_label": "支持安卓和 iOS",
         "payment_note": "一次付费，激活后永久使用。支持 Android 安卓和 iPhone（iOS），请按设备选择安装方式。",
-        "image_url": "images/demo-income.png?v=c2b1c65bb758",
+        "image_url": "images/demo-income.png?v=8f595ae81713",
         "action_type": "activation_notice",
         "action_label": "下载",
         "enabled": true,
@@ -129,7 +129,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-home.png?v=ffacd70dc6c0",
+                "src": "images/demo-home.png?v=1ad857338a3e",
                 "alt": "个税模拟器首页，来自维护者 GitHub 的高清截图",
                 "caption": "首页功能入口 · 虚构资料示例",
                 "width": 60,
@@ -160,7 +160,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-query.png?v=7f92c9172996",
+                "src": "images/demo-query.png?v=f227ca1e5a2c",
                 "alt": "安卓版 2026 年度查询：个人所得税、增值税及附加税费",
                 "caption": "2026 年度查询 · 安卓真机演示",
                 "width": 60,
@@ -191,7 +191,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-income.png?v=c2b1c65bb758",
+                "src": "images/demo-income.png?v=8f595ae81713",
                 "alt": "收入纳税明细高清截图，均为虚构演示数据",
                 "caption": "收入纳税明细 · 虚构演示数据",
                 "width": 60,
@@ -213,7 +213,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-mine.png",
+                "src": "images/demo-mine.png?v=e714858744a0",
                 "alt": "个人中心与资料设置入口高清截图",
                 "caption": "个人中心 · GitHub 原图",
                 "width": 60,
@@ -269,7 +269,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/android-profile.png",
+                "src": "images/android-profile.png?v=e714858744a0",
                 "alt": "个税模拟器安卓我的页面原图",
                 "caption": "我的页面",
                 "width": 60,
@@ -291,7 +291,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/android-income-list.png?v=c2b1c65bb758",
+                "src": "images/android-income-list.png?v=8f595ae81713",
                 "alt": "个税模拟器安卓纳税明细原图",
                 "caption": "纳税明细",
                 "width": 60,
@@ -335,7 +335,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/android-income-detail.png?v=5ccd43504874",
+                "src": "images/android-income-detail.png?v=01101f3e5470",
                 "alt": "个税模拟器安卓纳税明细详情原图",
                 "caption": "纳税明细详情",
                 "width": 60,
@@ -542,7 +542,7 @@ window.MOU_PROMO_CONFIG = {
         "price_cny": 50,
         "platform_label": "材料图处理 · 收入明细 · 缴纳记录 · 资产证明 · 报表凭证",
         "payment_note": "请先联系 QQ 发送原图并确认修改需求，付款后发送付款凭证。",
-        "image_url": "images/demo-income.png?v=c2b1c65bb758",
+        "image_url": "images/demo-income.png?v=8f595ae81713",
         "action_type": "contact",
         "action_label": "咨询图片处理",
         "enabled": true,
@@ -573,7 +573,7 @@ window.MOU_PROMO_CONFIG = {
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-query.png?v=7f92c9172996",
+                "src": "images/demo-query.png?v=f227ca1e5a2c",
                 "alt": "维护者 GitHub 高清演示素材",
                 "caption": "GitHub 演示素材参考 · 具体服务内容另行沟通",
                 "width": 60,
@@ -603,7 +603,7 @@ window.MOU_PROMO_CONFIG = {
             }
           ]
         },
-        "detail_image_url": "images/demo-query.png?v=7f92c9172996",
+        "detail_image_url": "images/demo-query.png?v=f227ca1e5a2c",
         "seo_path": "service-image-editing.html",
         "seo_title": "灵活就业指导",
         "seo_h1": "图片处理",
@@ -737,15 +737,15 @@ window.MOU_PROMO_CONFIG = {
   },
   "phone_images": [
     {
-      "image_url": "images/demo-home.png?v=ffacd70dc6c0",
+      "image_url": "images/demo-home.png?v=1ad857338a3e",
       "title": "安卓首页"
     },
     {
-      "image_url": "images/demo-income.png?v=c2b1c65bb758",
+      "image_url": "images/demo-income.png?v=8f595ae81713",
       "title": "收入纳税明细"
     },
     {
-      "image_url": "images/demo-query.png?v=7f92c9172996",
+      "image_url": "images/demo-query.png?v=f227ca1e5a2c",
       "title": "年度查询"
     },
     {
@@ -757,11 +757,11 @@ window.MOU_PROMO_CONFIG = {
       "title": "资料自定义"
     },
     {
-      "image_url": "images/android-profile.png",
+      "image_url": "images/android-profile.png?v=e714858744a0",
       "title": "我的页面"
     },
     {
-      "image_url": "images/android-income-list.png?v=c2b1c65bb758",
+      "image_url": "images/android-income-list.png?v=8f595ae81713",
       "title": "纳税明细"
     },
     {
@@ -769,7 +769,7 @@ window.MOU_PROMO_CONFIG = {
       "title": "资料设置总览"
     },
     {
-      "image_url": "images/android-income-detail.png?v=5ccd43504874",
+      "image_url": "images/android-income-detail.png?v=01101f3e5470",
       "title": "纳税明细详情"
     }
   ]
