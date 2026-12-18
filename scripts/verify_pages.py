@@ -104,10 +104,18 @@ def main():
         relative_path = str(file.relative_to(DOCS))
         title = tree.find('title')
         assert len(title) == 1 and title[0].text().strip(), prefix + ': title'
-        if relative_path in PROMO_PAGES - {'index.html'}:
+        descriptions = tree.find('meta', name='description')
+        assert len(descriptions) == 1 and descriptions[0].attrs.get('content', '').strip(), prefix + ': description'
+        if relative_path in NOINDEX_PAGES:
             assert title[0].text() == '灵活就业指导', prefix + ': site brand'
         else:
             titles.append(title[0].text())
+            if relative_path in PROMO_PAGES:
+                assert title[0].text().strip() != '灵活就业指导', prefix + ': missing page topic'
+                assert tree.find('meta', property='og:title', content=title[0].text()), prefix + ': og:title'
+                description = descriptions[0].attrs['content']
+                assert tree.find('meta', property='og:description', content=description), prefix + ': og:description'
+                assert tree.find('meta', property='og:url', content=BASE + site_path(file)), prefix + ': og:url'
         assert len(tree.find('h1')) == 1, prefix + ': h1'
         if file != DOCS / 'index.html':
             back_links = [node for node in tree.find('a') if 'data-page-back' in node.attrs]
@@ -135,11 +143,10 @@ def main():
             assert tree.find('script', src='/assets/contact.js'), prefix + ': contact interaction'
             footer = tree.find('footer')
             assert len(footer) == 1 and '个税模拟器（Geshui Simulator）是 Mou652 维护的非官方个税界面教学演示工具' in footer[0].text(), prefix + ': shared project footer'
-        assert tree.find('meta', name='description'), prefix + ': description'
         canonical = tree.find('link', rel='canonical')
         assert len(canonical) == 1 and canonical[0].attrs['href'] == BASE + site_path(file), prefix + ': canonical'
-        if file.name in NOINDEX_PAGES:
-            assert any('noindex' in node.attrs.get('content', '') for node in tree.find('meta', name='robots')), prefix + ': utility indexing'
+        noindex = any('noindex' in node.attrs.get('content', '').lower() for node in tree.find('meta', name='robots'))
+        assert noindex == (relative_path in NOINDEX_PAGES), prefix + ': indexing policy'
         for node in tree.find():
             for attr in ['href', 'src']:
                 if not node.attrs.get(attr):
@@ -242,12 +249,18 @@ def main():
         ('tax', 179), ('social-insurance', 120), ('leave', 50), ('image-editing', 50), ('grand-slam', 288),
     ], 'Product order or prices differ'
     homepage = trees[DOCS / 'index.html']
+    for name in ('360-site-verification', 'sogou_site_verification'):
+        tags = homepage.find('meta', name=name)
+        assert len(tags) == 1 and tags[0].attrs.get('content'), name + ': missing verification'
     assert homepage.find('h1')[0].text().strip() == promo['promo_content']['hero_title']
     assert homepage.find(id='leave-certificate'), 'Missing leave certificate entry'
     assert len(homepage.find('video')) == 2, 'Missing device recordings'
     payment_fallback = trees[DOCS / 'pay.html'].find(id='paymentPageContent')[0].text()
     for product in products:
         assert f"{product['title']} {product['price_cny']}元" in payment_fallback, product['id']
+        if product['kind'] != 'bundle':
+            detail = trees[DOCS / product['seo_path']]
+            assert detail.find('title')[0].text() == product['seo_title'], product['id'] + ': runtime title differs'
     assert promo['promo_content']['faqs'][0]['question'] == '注意事项', 'Usage notice must be the first FAQ'
     assert all((DOCS / urlsplit(item['image_url']).path).is_file() for item in products if item['kind'] != 'bundle'), 'Product preview is missing'
     assert len(trees[DOCS / 'customer-cases.html'].find('article', **{'class': 'case-card'})) == 9, 'Customer cases are incomplete'
@@ -276,6 +289,7 @@ def main():
     sitemap = ET.parse(DOCS / 'sitemap.xml')
     urls = [node.text for node in sitemap.findall('.//{*}loc')]
     assert len(urls) == len(set(urls))
+    assert urls == (DOCS / 'sitemap.txt').read_text(encoding='utf-8').splitlines(), 'Text sitemap differs'
     routed_urls = {BASE + '/leave-certificate/'}
     assert set(urls) == indexable_urls | routed_urls, ('Sitemap mismatch', (indexable_urls | routed_urls).symmetric_difference(urls))
     for url in re.findall(r'\]\((https://geshui\.moujc\.cn/[^)]*)\)', (DOCS / 'llms.txt').read_text()):
@@ -283,8 +297,17 @@ def main():
             continue
         assert resolve(url).is_file(), 'llms: ' + url
     robots = RobotFileParser()
-    robots.parse((DOCS / 'robots.txt').read_text().splitlines())
+    rules = (DOCS / 'robots.txt').read_text(encoding='utf-8')
+    robots.parse(rules.splitlines())
+    frequent_pages = re.findall(r'^Indexpage: (\S+?)\$?$', rules, re.M)
+    assert frequent_pages and set(frequent_pages) <= set(urls), 'Invalid 360 Indexpage URLs'
+    # 检查两家搜索引擎能否读取地图及其中的每个网址
+    search_agents = ['360Spider', 'Sogou web spider/4.0', 'Sogou inst spider/4.0']
+    for agent in search_agents:
+        for url in [BASE + '/sitemap.xml', BASE + '/sitemap.txt', *urls]:
+            assert robots.can_fetch(agent, url), (agent, url)
     agents = ['Bytespider','Baiduspider','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User','Googlebot','bingbot']
+    agents.extend(search_agents)
     for agent in agents:
         for path in ['/', '/llms.txt', '/guides/income-detail-lookup.html', '/guides/income-detail-lookup.md']:
             assert robots.can_fetch(agent, BASE + path), (agent, path)

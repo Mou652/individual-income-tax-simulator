@@ -1,7 +1,16 @@
 User-agent: *
 Allow: /
 
+# 提示 360 搜索复查经常更新的个税页面
+User-agent: 360Spider
+Allow: /
+Indexpage: https://geshui.moujc.cn/$
+Indexpage: https://geshui.moujc.cn/product-tax.html$
+Indexpage: https://geshui.moujc.cn/install_guide.html$
+
 # 明确公开内容的具名爬虫访问规则
+User-agent: Sogou web spider
+User-agent: Sogou inst spider
 User-agent: Bytespider
 User-agent: Baiduspider
 User-agent: GPTBot
