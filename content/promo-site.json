@@ -350,6 +350,95 @@
         "seo_description": "Mou652 个税模拟器提供个人所得税 App 界面教学。用虚构资料演示年度查询、收入纳税明细和月度工资薪金，查看安卓和 iPhone 安装指南、资料设置及手机录屏教程。"
       },
       {
+        "id": "image-editing",
+        "kind": "service",
+        "title": "入职素材处理",
+        "category": "图片服务",
+        "description": "各类入职素材，可按要求处理",
+        "price_cny": null,
+        "platform_label": "材料图处理 · 收入明细 · 缴纳记录 · 资产证明 · 报表凭证",
+        "image_url": "images/demo-income.png?v=8f595ae81713",
+        "action_type": "contact",
+        "action_label": "咨询处理",
+        "enabled": true,
+        "usage_steps": [
+          [
+            "联系咨询",
+            "通过 QQ 2430239942 联系。"
+          ],
+          [
+            "发送素材",
+            "遮挡敏感信息后发送素材，并说明用途和处理要求。"
+          ],
+          [
+            "确认交付",
+            "确认处理要求后，按约定交付。"
+          ]
+        ],
+        "details_doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "可处理的入职素材"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "各类入职素材，可按要求处理。支持图片清晰度调整、裁剪排版、隐私打码和色彩调整。请先遮挡敏感信息，再联系 QQ 2430239942 发送素材并说明处理要求。"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "attrs": {
+                "src": "images/demo-query.png?v=f227ca1e5a2c",
+                "alt": "维护者 GitHub 高清演示素材",
+                "caption": "GitHub 演示素材参考 · 具体服务内容另行沟通",
+                "width": 60,
+                "textAlign": "center"
+              }
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "沟通与交付"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "发送素材并说明用途和需要修改的地方。确认处理要求后，按约定交付。"
+                }
+              ]
+            }
+          ]
+        },
+        "detail_image_url": "images/demo-query.png?v=f227ca1e5a2c",
+        "seo_path": "service-image-editing.html",
+        "seo_title": "入职素材处理｜裁剪排版与隐私打码 - 灵活就业指导",
+        "seo_h1": "入职素材处理",
+        "seo_description": "各类入职素材，可按要求处理。支持图片清晰度调整、裁剪排版、隐私打码和色彩调整。联系 QQ 2430239942 说明处理要求。"
+      },
+      {
         "id": "social-insurance",
         "kind": "document",
         "title": "社保证明",
@@ -513,82 +602,6 @@
         "seo_description": "离职证明演示工具：在线填写虚构示例资料，预览单页 A4 模板并按授权导出 PDF。了解离职证明模板、填写方式、导出规则与使用说明，价格 50 元，咨询 QQ 2430239942。"
       },
       {
-        "id": "image-editing",
-        "kind": "service",
-        "title": "图片处理",
-        "category": "图片服务",
-        "description": "各种入职图片均可处理",
-        "price_cny": 50,
-        "platform_label": "材料图处理 · 收入明细 · 缴纳记录 · 资产证明 · 报表凭证",
-        "payment_note": "请先联系 QQ 发送原图并确认修改需求，付款后发送付款凭证。",
-        "image_url": "images/demo-income.png?v=8f595ae81713",
-        "action_type": "contact",
-        "action_label": "咨询图片处理",
-        "enabled": true,
-        "details_doc": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "heading",
-              "attrs": {
-                "level": 2
-              },
-              "content": [
-                {
-                  "type": "text",
-                  "text": "图片处理内容"
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "材料图处理 · 收入明细 · 缴纳记录 · 资产证明 · 报表凭证。各种入职图片均可处理，价格为 50 元。支持演示图片的清晰度调整、裁剪排版、隐私打码和色彩调整。请先联系 QQ 2430239942，发送原图并说明用途和需要修改的地方。"
-                }
-              ]
-            },
-            {
-              "type": "image",
-              "attrs": {
-                "src": "images/demo-query.png?v=f227ca1e5a2c",
-                "alt": "维护者 GitHub 高清演示素材",
-                "caption": "GitHub 演示素材参考 · 具体服务内容另行沟通",
-                "width": 60,
-                "textAlign": "center"
-              }
-            },
-            {
-              "type": "heading",
-              "attrs": {
-                "level": 3
-              },
-              "content": [
-                {
-                  "type": "text",
-                  "text": "沟通与交付"
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "发送原图、用途与修改点，确认后扫码付款。处理完成后按沟通结果交付图片。"
-                }
-              ]
-            }
-          ]
-        },
-        "detail_image_url": "images/demo-query.png?v=f227ca1e5a2c",
-        "seo_path": "service-image-editing.html",
-        "seo_title": "演示图片处理｜裁剪排版与隐私打码 - 灵活就业指导",
-        "seo_h1": "图片处理",
-        "seo_description": "处理材料图、收入明细、缴纳记录、资产证明和报表凭证等演示图片，支持清晰度调整、裁剪排版、隐私打码和色彩调整。各种入职图片均可处理，价格为 50 元。先联系 QQ 2430239942 发送原图，说明用途和修改要求。"
-      },
-      {
         "id": "grand-slam",
         "kind": "bundle",
         "title": "大满贯",
@@ -645,7 +658,7 @@
       },
       {
         "question": "各品类的价格是多少？",
-        "answer": "个税 App 179 元，激活后永久使用。社保证明 120 元，离职证明 50 元，图片处理 50 元。大满贯套餐 288 元，包含个税 App、社保证明和离职证明。点击对应品类的扫码付款，核对品类与金额后付款。"
+        "answer": "个税 App 179 元，激活后永久使用。社保证明 120 元，离职证明 50 元。大满贯套餐 288 元，包含个税 App、社保证明和离职证明。点击对应品类的扫码付款，核对品类与金额后付款。"
       },
       {
         "question": "个税 App 目前支持哪些设备？",
@@ -660,8 +673,8 @@
         "answer": "使用支付宝扫描收款码，支持信用卡、花呗付款，具体可用方式以支付宝收银台显示为准。付款后请联系 QQ 2430239942。"
       },
       {
-        "question": "图片处理如何确认需求？",
-        "answer": "先联系 QQ 2430239942 发送原图并说明要修改的地方，确认后再扫码付款。"
+        "question": "入职素材处理如何咨询？",
+        "answer": "请先遮挡素材中的敏感信息，再联系 QQ 2430239942 并说明处理要求。"
       }
     ]
   },

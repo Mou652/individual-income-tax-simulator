@@ -73,11 +73,18 @@ def main():
         source = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="' + canonical + '">', source)
         source = source.replace('<body class="detail-page">', '<body class="detail-page" data-product-id="' + product['id'] + '">')
         source = source.replace('id="detailContent" hidden', 'id="detailContent"').replace('id="detailState" class=', 'id="detailState" hidden class=')
-        price_text = f"¥ {product['price_cny']} 元"
-        if product.get('license_label'):
-            price_text += ' · ' + product['license_label']
+        price = product['price_cny']
+        price_text = ' · '.join(filter(None, [f'¥ {price} 元' if price is not None else '', product.get('license_label')]))
+        if price is None:
+            source = re.sub(r'<button\b[^>]*\bclass="button nav-purchase"[^>]*>.*?</button>', '', source)
+        if not price_text:
+            source = source.replace('id="detailPrice"', 'id="detailPrice" hidden')
         for field, value in [('detailTitle', product['seo_h1']), ('crumbProduct', product['title']), ('detailDescription', product['seo_description']), ('detailPrice', price_text), ('detailCategory', product['category'] + ' · ' + product['platform_label'])]:
             source = set_text(source, field, value)
+        if product.get('usage_steps'):
+            steps = ''.join(f'<div><b>{index:02}</b><strong>{escape(title)}</strong><p>{escape(description)}</p></div>'
+                            for index, (title, description) in enumerate(product['usage_steps'], 1))
+            source = re.sub(r'(<div class="detail-steps">).*?(</div></section>)', lambda match: match[1] + steps + match[2], source, flags=re.S)
         source = source.replace('<article id="detailArticle" class="rich-article"></article>', '<article id="detailArticle" class="rich-article">' + article_html(product['details_doc']) + '</article>')
         if product['id'] == 'tax':
             source = source.replace(
@@ -87,7 +94,9 @@ def main():
         else:
             source = source.replace('  <link rel="stylesheet" href="assets/promo/demo-videos.css">\n', '')
         source = source.replace('请开启 JavaScript 查看产品介绍，或', '产品介绍可直接阅读；开启 JavaScript 可使用图片预览及咨询按钮，也可')
-        entity = {'@type': 'SoftwareApplication' if product['id'] == 'tax' else 'Service', '@id': canonical + '#product', 'name': product['seo_h1'], 'description': product['seo_description'], 'url': canonical, 'image': BASE + product['image_url'], 'offers': {'@type': 'Offer', 'price': product['price_cny'], 'priceCurrency': 'CNY', 'url': canonical}}
+        entity = {'@type': 'SoftwareApplication' if product['id'] == 'tax' else 'Service', '@id': canonical + '#product', 'name': product['seo_h1'], 'description': product['seo_description'], 'url': canonical, 'image': BASE + product['image_url']}
+        if price is not None:
+            entity['offers'] = {'@type': 'Offer', 'price': price, 'priceCurrency': 'CNY', 'url': canonical}
         if product['id'] == 'tax':
             entity.update(operatingSystem=['Android', 'iOS'], applicationCategory='EducationalApplication', alternateName=['个人所得税模拟器', 'Geshui Simulator'])
         page_name = product['seo_h1'] if product['id'] == 'tax' else product['seo_title']

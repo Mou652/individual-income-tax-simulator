@@ -246,7 +246,7 @@ def main():
     assert json.loads(shipped.removeprefix('window.MOU_PROMO_CONFIG = ').rstrip(';\n')) == promo, 'Product config is out of sync'
     products = promo['promo_content']['products']
     assert [(item['id'], item['price_cny']) for item in products] == [
-        ('tax', 179), ('social-insurance', 120), ('leave', 50), ('image-editing', 50), ('grand-slam', 288),
+        ('tax', 179), ('image-editing', None), ('social-insurance', 120), ('leave', 50), ('grand-slam', 288),
     ], 'Product order or prices differ'
     homepage = trees[DOCS / 'index.html']
     for name in ('360-site-verification', 'sogou_site_verification'):
@@ -255,12 +255,20 @@ def main():
     assert homepage.find('h1')[0].text().strip() == promo['promo_content']['hero_title']
     assert homepage.find(id='leave-certificate'), 'Missing leave certificate entry'
     assert len(homepage.find('video')) == 2, 'Missing device recordings'
+    product_links = homepage.find(id='productGrid')[0].find('a')
+    assert [link.attrs['href'] for link in product_links[:4]] == [product['seo_path'] for product in products if product['kind'] != 'bundle'], 'Homepage product order differs'
     payment_fallback = trees[DOCS / 'pay.html'].find(id='paymentPageContent')[0].text()
     for product in products:
-        assert f"{product['title']} {product['price_cny']}元" in payment_fallback, product['id']
+        if product['price_cny'] is None:
+            assert product['title'] not in payment_fallback, product['id'] + ': listed for payment'
+        else:
+            assert f"{product['title']} {product['price_cny']}元" in payment_fallback, product['id']
         if product['kind'] != 'bundle':
             detail = trees[DOCS / product['seo_path']]
             assert detail.find('title')[0].text() == product['seo_title'], product['id'] + ': runtime title differs'
+            if product['price_cny'] is None:
+                entity = json.loads(detail.find('script', type='application/ld+json')[0].text())['@graph'][0]
+                assert 'offers' not in entity and not detail.find(id='detailPrice')[0].text(), product['id'] + ': displays a price'
     assert promo['promo_content']['faqs'][0]['question'] == '注意事项', 'Usage notice must be the first FAQ'
     assert all((DOCS / urlsplit(item['image_url']).path).is_file() for item in products if item['kind'] != 'bundle'), 'Product preview is missing'
     assert len(trees[DOCS / 'customer-cases.html'].find('article', **{'class': 'case-card'})) == 9, 'Customer cases are incomplete'

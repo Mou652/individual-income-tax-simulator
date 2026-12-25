@@ -377,8 +377,8 @@ html { scroll-padding-top: 80px; }
 header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97); border-bottom: 1px solid #132f5f10; backdrop-filter: blur(15px); }
 .head-side { gap: 12px; }
 .head .git { margin-right: 10px; }
-.pay-button, .copy-qq { min-height: 40px; border-radius: 26px; font-size: 14px; font-weight: 550; padding: 0 18px; white-space: nowrap; line-height: 1.3; }
-.pay-button { background: var(--accent); color: #fff; }
+.pay-button, .consult-button, .copy-qq { min-height: 40px; border-radius: 26px; font-size: 14px; font-weight: 550; padding: 0 18px; white-space: nowrap; line-height: 1.3; }
+.pay-button, .consult-button { background: var(--accent); color: #fff; }
 .header-pay { height: 44px; padding-inline: 22px; }
 .head .contact { height: 44px; background: white; color: #193058; border: 1px solid #cdd7e5; }
 .disclaimer { background: #f7f9fc; color: #4d5f78; border-bottom: 1px solid #dbe5f0; }
@@ -400,6 +400,7 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97
 .home .tool-meta .price { font-size: 23px; }
 .home .tool-info .desc { margin: 0; text-wrap: pretty; }
 .tile-actions { margin-inline: var(--inset); padding: 14px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 5px; border-top: 1px solid #e8edf3; }
+.tile-actions .consult-button { margin-left: auto; }
 .tool-entry { color: #174cba; font-size: 14px; font-weight: 540; min-height: 40px; white-space: nowrap; gap: 0; }
 .tool-entry svg { margin-left: 4px; }
 .offer-copy { text-align: left; }
@@ -452,7 +453,7 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97
 .after-pay span { font-size: 13px; color: var(--sub); }
 .copy-qq { background: #eff4fd; color: #194dae; }
 @media (hover:hover) {
-  .pay-button:hover, .bodycopy .primary:hover { background: #0846ca; box-shadow: 0 5px 13px #1856dc24; }
+  .pay-button:hover, .consult-button:hover, .bodycopy .primary:hover { background: #0846ca; box-shadow: 0 5px 13px #1856dc24; }
   .tool-entry:hover, .inline-links>*:hover, .save-qr:hover, .buy-steps>*:hover b { color: #004fec; text-decoration: underline; text-underline-offset: 4px; }
   .payment-option:hover, .copy-qq:hover { background: #e8f0ff; }
   .home .offer .offer-action:hover { background: #e7f2ff; }
@@ -464,7 +465,7 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97
   .head .git { margin-right: 2px; }
   .head .contact, .header-pay { padding-inline: 16px; }
   .home .grid .tool { --inset: 16px; }
-  .tile-actions .pay-button { padding-inline: 14px; }
+  .tile-actions :is(.pay-button, .consult-button) { padding-inline: 14px; }
   .home .tool-meta b { font-size: 19px; }
   .home .tool-meta .price { font-size: 22px; }
   .buy-steps>* { gap: 13px; padding-inline: 23px; }
@@ -473,7 +474,6 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97
   .head .git { display: none; }
   .main-nav { gap: 15px; }
   .main-nav>* { font-size: 14px; }
-  .tile-actions .image-label { display: none; }
 }
 @media (max-width:960px) {
   .buy-steps>* { gap: 10px; padding-inline: 15px; }
@@ -494,9 +494,8 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97
   .home .tool-meta b { font-size: 17px; }
   .home .tool-meta .price { font-size: 19px; }
   .tile-actions { padding: 9px 0 12px; gap: 7px; }
-  .tile-actions .pay-button { font-size: 13px; padding-inline: 13px; min-height: 36px; }
+  .tile-actions :is(.pay-button, .consult-button) { font-size: 13px; padding-inline: 13px; min-height: 36px; }
   .tile-actions .tool-entry { font-size: 13px; min-height: 36px; }
-  .tile-actions .image-label { display: none; }
   .purchase-guide { padding-block: 32px 20px; }
   .buy-steps { grid-template-columns: 1fr; margin-top: 11px; }
   .buy-steps>* { padding: 17px 0; gap: 17px; }
@@ -509,7 +508,7 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97
   .checkout { display: flex; flex-direction: column; gap: 13px; }
   .choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
   .payment-option { min-height: 40px; font-size: 13px; padding: 7px 11px; border-radius: 9px; }
-  .payment-option:last-child { grid-column: 1/-1; }
+  .payment-option:last-child:nth-child(odd) { grid-column: 1/-1; }
   .payment-option strong { font-size: 14px; }
   .checkout-main { border: 0; padding: 13px 0 0; border-top: 1px solid var(--line); gap: 11px; }
   .sale-summary { font-size: 17px; }
@@ -535,13 +534,12 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97
   .home .grid .tool { --inset: 12px; }
   .tile-actions { padding: 6px 0 12px; flex-direction: column; gap: 4px; border-top: 0; }
   .tile-actions .tool-entry { font-size: 13px; min-height: 34px; width: 100%; background: #eef4ff; border-radius: 24px; }
-  .tile-actions .pay-button { width: 100%; }
+  .tile-actions :is(.pay-button, .consult-button) { width: 100%; }
   .home .tool-info { padding-bottom: 6px; }
   .home .tool-meta b { font-size: 16px; gap: 2px; }
   .home .tool-meta b svg { width: 12px; }
   .home .tool-meta .price { font-size: 18px; }
   .home .tool-meta .price small { margin-right: 1px; }
-  .tile-actions .image-label { display: inline; }
   .bodycopy .actions .btn { font-size: 14px; gap: 4px; padding-inline: 11px; }
 }
 @media (max-width:370px) {

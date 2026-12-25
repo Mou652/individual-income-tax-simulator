@@ -2,7 +2,7 @@
   'use strict';
   const QQ = '2430239942';
   const config = window.MOU_PROMO_CONFIG || {};
-  const products = (config.promo_content?.products || []).filter(product => product.enabled !== false);
+  const products = (config.promo_content?.products || []).filter(product => product.enabled !== false && Number.isFinite(product.price_cny));
   const socialPreview = {
     url: products.find(product => product.id === 'social-insurance')?.action_url,
     title: '付款前请先预览社保证明',
@@ -48,7 +48,7 @@
   }
 
   function openContact() {
-    open('<p class="eyebrow">LET’S TALK</p><h2 id="mouDialogTitle">联系灵活就业指导</h2><p class="dialog-description">产品、激活码与图片处理需求，都可以联系我。</p><p class="contact-value">' + QQ + '</p><div class="dialog-actions"><button class="button button-primary" type="button" data-copy-qq>复制 QQ 号码 <span aria-hidden="true">→</span></button><a class="button button-outline" href="https://wpa.qq.com/msgrd?v=3&amp;uin=' + QQ + '&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener noreferrer">打开 QQ ↗</a></div>');
+    open('<p class="eyebrow">LET’S TALK</p><h2 id="mouDialogTitle">联系灵活就业指导</h2><p class="dialog-description">产品、激活码与入职素材处理需求，都可以联系我。</p><p class="contact-value">' + QQ + '</p><div class="dialog-actions"><button class="button button-primary" type="button" data-copy-qq>复制 QQ 号码 <span aria-hidden="true">→</span></button><a class="button button-outline" href="https://wpa.qq.com/msgrd?v=3&amp;uin=' + QQ + '&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener noreferrer">打开 QQ ↗</a></div>');
   }
 
   function openDownloadNotice() {

@@ -59,17 +59,12 @@
       captions: ['离职证明样张'],
       act: 'zoom:2:0',
     },
-    {
-      id: 'image-editing',
-      full: '图片处理',
-      hint: '支持图片裁剪、排版、清晰度调整、调色与隐私打码。',
-      term: '先联系 QQ 说明用途与修改范围，确认需求后再付款。请先遮挡无关的个人信息。',
-    },
+    { id: 'image-editing' },
     {
       id: 'grand-slam',
       full: '大满贯套餐',
       hint: '包含个税 App、一个地区的社保证明和一份离职证明。',
-      term: '不含图片处理。个税 App 激活后永久使用，两类文档分别按各自的授权规则导出。',
+      term: '不含入职素材处理。个税 App 激活后永久使用，两类文档分别按各自的授权规则导出。',
       desc: '个税 App ＋ 社保证明 ＋ 离职证明',
     },
   ];
@@ -79,6 +74,7 @@
       ...view,
       name: product.kind === 'bundle' ? view.full : escapeText(product.title),
       desc: view.desc || escapeText(product.description),
+      actionLabel: escapeText(product.action_label),
       price: product.price_cny,
       url: product.action_url && escapeText(product.action_url),
       paymentNote: escapeText(product.payment_note),
@@ -86,7 +82,7 @@
       enabled: product.enabled !== false,
     };
   });
-  const items = products.slice(0, 4);
+  const purchasable = products.filter((p) => p.enabled && Number.isFinite(p.price));
   const act = (cmd, txt, cls = '', label = '') =>
     `<button class="${cls}" data-act="${cmd}" ${label ? 'aria-label="' + label + '"' : ''}>${txt}</button>`;
   const link = (to, txt, cls = '') =>
@@ -101,7 +97,7 @@
   }
 
   function paperPhone(n) {
-    return `<span class="phone"><img src="${imageSrc(items[0].assets[n])}" alt="${items[0].captions[n]}演示"></span>`;
+    return `<span class="phone"><img src="${imageSrc(products[0].assets[n])}" alt="${products[0].captions[n]}演示"></span>`;
   }
   // 产品封面直接引用演示界面和文档样张
   function productArt(i) {
@@ -122,28 +118,26 @@
     const p = products[i];
     if (p.url) return link(p.url, '打开工具' + ic('up', 14), cls);
     if (p.id === 'tax') return act('download', '下载' + ic('up', 14), cls, '下载个税 App');
-    return act(
-      'contact:3',
-      '<span>咨询<span class="image-label">图片处理</span></span>' + ic('up', 14),
-      cls,
-      '咨询图片处理',
-    );
+    return act('consult', p.actionLabel, cls);
   }
   function productTile(p, i) {
-    return `<article class="tool t${i}" id="${p.id === 'leave' ? 'leave-certificate' : p.id}" data-product-id="${p.id}">
-  <button class="tile-face" data-act="detail:${i}" aria-haspopup="dialog" aria-label="查看${p.name}详情">
+    const canPay = purchasable.includes(p);
+    const face = `
    ${productArt(i)}
    <span class="tool-info">
-    <span class="tool-meta"><b>${p.name}${ic('next', 15)}</b>${price(p)}</span>
+    <span class="tool-meta"><b>${p.name}${canPay ? ic('next', 15) : ''}</b>${canPay ? price(p) : ''}</span>
     <span class="desc">${p.desc}</span>
-   </span>
-  </button>
-  <div class="tile-actions">${entry(i)}${paymentButton(i)}</div>
+   </span>`;
+    return `<article class="tool t${i}" id="${p.id === 'leave' ? 'leave-certificate' : p.id}" data-product-id="${p.id}">
+  ${canPay
+    ? `<button class="tile-face" data-act="detail:${i}" aria-haspopup="dialog" aria-label="查看${p.name}详情">${face}</button>`
+    : `<div class="tile-face">${face}</div>`}
+  <div class="tile-actions">${canPay ? entry(i) + paymentButton(i) : entry(i, 'consult-button')}</div>
  </article>`;
   }
   function offer() {
     const bundleProduct = products[4];
-    const sum = items.slice(0, 3).reduce((amount, p) => amount + p.price, 0);
+    const sum = products.slice(0, 3).reduce((amount, p) => amount + p.price, 0);
     return `<article class="bundle offer" id="grand-slam" data-product-id="grand-slam">
   <button class="offer-copy" data-act="detail:4" aria-haspopup="dialog" aria-label="查看大满贯套餐详情">
    <span class="offer-title"><b>${bundleProduct.name}</b><span class="saving">省 ¥${sum - bundleProduct.price}</span>${ic('next', 17)}</span>
@@ -162,14 +156,13 @@
   }
   function contactDialog(image) {
     const help = image
-      ? `${products[3].desc}。请先发送已遮挡个人敏感信息的原图，说明处理要求，确认后再付款。`
+      ? `${products[3].desc}。请先遮挡素材中的个人敏感信息，再发送素材并说明处理要求。`
       : '咨询个税 App 时，请说明手机型号和系统版本。咨询文档工具时，请说明地区或模板。';
     popup(
-      image ? '咨询图片处理' : '联系我们',
+      image ? products[3].actionLabel : '联系我们',
       `<div class="bodycopy"><div class="cost"><b>QQ 2430239942</b></div>
   <p>${help}</p><p>请勿发送真实身份证号、纳税记录或登录密码。</p>
   <div class="actions">${act('copy', '复制 QQ 号码', 'btn primary')}${qqLink()}</div>
-  ${image ? paymentButton(3, 'text-action contact-pay', `已确认需求，扫码付款 ¥${products[3].price} ${ic('arrow')}`) : ''}
  </div>`,
     );
   }
@@ -236,22 +229,18 @@
     const p = products[i];
     const options = products
       .map((item, n) =>
-        !item.enabled
+        !purchasable.includes(item)
           ? ''
           : `<button class="payment-option" data-act="pick:${n}" data-payment-choice="${item.id}" aria-pressed="${n === i}">
   <span>${item.name}</span><strong>¥${item.price}</strong>
  </button>`,
       )
       .join('');
-    const info =
-      p.id === 'image-editing'
-        ? `<div class="preview-note"><strong>${p.desc}</strong><p>请先联系 QQ 说明需求，原图请遮挡敏感信息。</p>${act('contact:3', '咨询图片处理' + ic('arrow', 15), 'text-action')}</div>`
-        : previewReminder(p);
     return `<div class="checkout" data-selected-product="${p.id}">
   <div class="choices" role="group" aria-label="选择付款品类">${options}</div>
   <div class="checkout-main">
    <div class="sale-summary" aria-live="polite"><strong>${p.name}</strong>${price(p)}</div>
-   ${info}
+   ${previewReminder(p)}
    <div class="code-area">
     <figure>
      <img src="assets/promo/payment-qr.png" width="688" height="688" alt="${p.name}支付宝收款码，付款金额 ${p.price} 元">
@@ -273,7 +262,7 @@
  </div>`;
   }
   function showPayment(i, switching = false) {
-    if (!products[i]?.enabled) return;
+    if (!purchasable.includes(products[i])) return;
     popup('支付宝扫码付款', paymentPanel(i), 'payment-dialog');
     if (switching) dlg.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   }
@@ -299,8 +288,7 @@
   faqs.push(
     [
       '各品类的价格是多少？',
-      products
-        .filter((p) => p.enabled)
+      purchasable
         .map((p) => p.name + ' ' + p.price + ' 元')
         .join('，') + '。套餐包含个税 App、社保证明和离职证明。',
     ],
@@ -313,8 +301,8 @@
       '请联系 QQ 2430239942，发送付款截图并注明购买的品类。个税 App 请同时说明使用安卓手机还是 iPhone。',
     ],
     [
-      '图片处理如何确认需求？',
-      `${products[3].desc}，价格为 ${products[3].price} 元。请先遮挡原图中的敏感信息，联系 QQ 2430239942 说明修改要求，确认后再付款。`,
+      '入职素材处理如何咨询？',
+      '请先遮挡素材中的敏感信息，再联系 QQ 2430239942 并说明处理要求。',
     ],
   );
 
@@ -327,7 +315,13 @@
     .map((shot) => [escapeText(shot.title), escapeText(shot.image_url)]);
 
   function renderHome() {
-    const cards = items.map((p, i) => (p.enabled ? productTile(p, i) : '')).join('');
+    const cards = content.products
+      .filter((p) => p.enabled !== false && p.kind !== 'bundle')
+      .map((p) => {
+        const index = products.findIndex((item) => item.id === p.id);
+        return index < 0 ? '' : productTile(products[index], index);
+      })
+      .join('');
     $('#productGrid').innerHTML = `<div class="grid">${cards}</div>${products[4].enabled ? offer() : ''}`;
     const thumbs = galleryShots.map(([title, file], i) =>
       act(
@@ -489,7 +483,10 @@
         zoom(i, Number(num));
         break;
       case 'contact':
-        contactDialog(i === 3);
+        contactDialog(false);
+        break;
+      case 'consult':
+        contactDialog(true);
         break;
       case 'copy':
         try {

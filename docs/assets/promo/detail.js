@@ -40,6 +40,7 @@
     box.append(back);
   }
   function renderActions(product) {
+    const canPay = Number.isFinite(product.price_cny);
     const preview = product.requires_social_preview ? window.MouSite.socialPreview : null;
     const actionUrl = preview?.url || (product.action_type === 'link' ? product.action_url : '');
     for (const selector of ['#heroActions', '#mobileActions']) {
@@ -59,6 +60,8 @@
         else action.dataset.contact = '';
       }
       box.append(action);
+      if (selector === '#mobileActions') box.hidden = false;
+      if (!canPay) continue;
       const payment = element('button', 'button button-outline', product.price_cny + '元 · 扫码付款');
       payment.type = 'button';
       payment.dataset.payment = String(product.id);
@@ -71,9 +74,10 @@
         contact.dataset.contact = '';
         box.append(contact);
       }
-      if (selector === '#mobileActions') box.hidden = false;
     }
-    $('.nav-purchase').dataset.payment = product.id;
+    const navPurchase = $('.nav-purchase');
+    if (canPay) navPurchase.dataset.payment = product.id;
+    else navPurchase?.remove();
   }
   function renderImage(src, alt, className) {
     const button = element('button', 'detail-image-trigger');
@@ -247,7 +251,10 @@
     $('#detailCategory').textContent = [product.category, product.platform_label].filter(Boolean).join(' · ');
     $('#detailDescription').textContent = product.seo_description || String(product.description || '');
     $('#detailDescription').hidden = !$('#detailDescription').textContent;
-    $('#detailPrice').textContent = ['¥ ' + product.price_cny + ' 元', product.license_label].filter(Boolean).join(' · ');
+    const price = Number.isFinite(product.price_cny) ? '¥ ' + product.price_cny + ' 元' : '';
+    const priceLabel = $('#detailPrice');
+    priceLabel.textContent = [price, product.license_label].filter(Boolean).join(' · ');
+    priceLabel.hidden = !priceLabel.textContent;
     $('#detailSummary').textContent = product.details_doc == null ? String(product.details || '') : '';
     $('#featureDescription').textContent = product.kind === 'bundle' ? product.image_alt : String(product.description || '');
     $('#featureDescription').hidden = !product.description;
@@ -257,13 +264,11 @@
     renderVisual(product, allowBlob);
     renderArticle(product, allowBlob);
     renderActions(product);
-    const steps = product.kind === 'service'
-      ? [['沟通需求', '先联系 QQ 2430239942 确认素材与制作需求。'], ['扫码付款', '确认品类后支付 ' + product.price_cny + ' 元。'], ['制作与交付', '发送付款凭证，按沟通结果制作与交付。']]
-      : product.id === 'tax'
+    const steps = product.usage_steps ?? (product.id === 'tax'
         ? [['选择设备', '支持 Android 安卓和 iPhone（iOS）。请按设备选择对应的安装方式。'], ['扫码付款', '购买个税 App，付款金额 ' + product.price_cny + ' 元。'], ['获取激活码', '联系 QQ 2430239942 获取激活码及安装说明。']]
         : product.requires_social_preview
           ? [['预览社保证明', '选择所需地区，确认模板样式。'], ['确认后付款', '符合需求后再支付 ' + product.price_cny + ' 元。'], ['联系 QQ', '发送付款截图，获取激活码与使用说明。']]
-          : [['打开网页工具', '填写示例资料并预览版式。'], ['扫码付款', '购买' + product.title + '，付款金额 ' + product.price_cny + ' 元。'], ['确认并导出', '按网页说明完成授权与 PDF 保存。']];
+          : [['打开网页工具', '填写示例资料并预览版式。'], ['扫码付款', '购买' + product.title + '，付款金额 ' + product.price_cny + ' 元。'], ['确认并导出', '按网页说明完成授权与 PDF 保存。']]);
     const stepBox = $('.detail-steps');
     stepBox.replaceChildren();
     steps.forEach((step, index) => {
