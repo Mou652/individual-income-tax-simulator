@@ -227,13 +227,12 @@ video { width: 100%; max-height: calc(90dvh - 205px); display: block; margin-inl
 .t0 .art { background: linear-gradient(143deg,#d3e7ff,#edf5ff 64%,#c4dafc); }
 .t1 .art { background: linear-gradient(135deg,#ceebe6,#f0f9f5 66%,#d1eae4); }
 .t2 .art { background: linear-gradient(135deg,#f6e7d4,#fbf6ef 62%,#efe0cd); }
-.t3 .art { background: linear-gradient(135deg,#dbddf6,#f2f4ff 58%,#d3d8ee); }
+.t3 .art { background: #e4e4fa; }
 .art .phone { --angle: -10deg; width: 50%; left: 24%; top: 15%; padding: 1.6%; box-shadow: 0 0 0 1px #b0b6bf,0 1px 0 2px #545d6d,0 12px 26px #1a3b7244; }
 .art .page { box-shadow: 0 4px 6px #3549640d,0 14px 26px #21395129; outline: 1px solid #ffffff85; border-radius: 2px; }
 .sample-table { --angle: -7deg; width: 81%; left: 9%; top: 17%; }
 .sample-letter { --angle: 8deg; width: 63%; left: 20%; top: 13%; }
-.art .edit-sample { --angle: -6deg; width: 106%; max-width: none; left: -3%; top: 3%; clip-path: inset(13.5% 16.1% 13.5% 16.1% round 8%); background: white; }
-.t3 .art:before { position: absolute; content: ''; inset: 22% 15% 0; background: #34387a2e; filter: blur(13px); transform: rotate(-6deg); }
+.art .onboarding-cover { inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .art>* { transform: rotate(var(--angle)); }
 .tool-info { width: 100%; padding: 21px 22px 22px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
 .home .tool-info b { color: #101b30; font-weight: 650; font-size: 22px; margin: 0 0 6px; letter-spacing: -.025em; }

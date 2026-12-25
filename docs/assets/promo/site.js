@@ -99,13 +99,15 @@
   function paperPhone(n) {
     return `<span class="phone"><img src="${imageSrc(products[0].assets[n])}" alt="${products[0].captions[n]}演示"></span>`;
   }
-  // 产品封面直接引用演示界面和文档样张
+  // 产品封面使用演示界面、文档样张和服务配图
   function productArt(i) {
+    if (i === 3) {
+      return '<span class="art"><img class="onboarding-cover" src="assets/promo/onboarding-materials-cover.webp" width="1200" height="689" alt="可处理照片、截图和扫描件"></span>';
+    }
     const contents = [
       paperPhone(2),
       '<img class="page sample-table" src="images/social-insurance-sichuan.png" alt="">',
       '<img class="page sample-letter" src="images/leave-certificate-preview.png" alt="">',
-      '<img class="edit-sample" src="assets/promo/image-editing-cover.svg" alt="">',
     ];
     return `<span aria-hidden="true" class="art">${contents[i]}</span>`;
   }
