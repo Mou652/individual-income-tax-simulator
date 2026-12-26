@@ -2,7 +2,7 @@
   'use strict';
   if (window.top !== window || typeof HTMLDialogElement === 'undefined') return;
 
-  const storageKey = 'mou-site-update-2026-11-28';
+  const storageKey = 'mou-site-update-2.3.8';
 
   function localDay() {
     const now = new Date();
@@ -28,16 +28,16 @@
     const copy = english ? {
       title: 'Tax Simulator Update',
       platforms: 'Android and iOS',
-      version: 'The demo interface now matches the November 28 official release.',
-      feature: 'New VAT and related surcharge demo',
+      version: 'The demo now follows the design of 个人税费 2.3.8.',
+      feature: 'Updated home screen notices, banners and the About &amp; Updates page',
       note: 'Independent educational demo.',
       close: 'Close announcement',
       confirm: 'Got it',
     } : {
       title: '个税 App 更新公告',
       platforms: '安卓与 iOS 同步更新',
-      version: '已适配 11 月 28 日官方版本界面。',
-      feature: '新增「增值税及附加税费」演示',
+      version: '已适配「个人税费」2.3.8 版界面。',
+      feature: '更新首页公告、轮播图和「关于&amp;更新」',
       note: '本应用为非官方教学演示。',
       close: '关闭公告',
       confirm: '知道了',
