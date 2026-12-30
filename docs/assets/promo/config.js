@@ -763,7 +763,7 @@ window.MOU_PROMO_CONFIG = {
   },
   "phone_images": [
     {
-      "image_url": "images/android-home-new-year.png?v=19b6c4d86ce0",
+      "image_url": "images/android-home-new-year.png?v=e0e1088b5dfe",
       "title": "元旦红首页"
     },
     {
