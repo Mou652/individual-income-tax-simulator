@@ -1,4 +1,4 @@
-# 个税模拟器下载与演示｜全套入职证明材料示例（含社保证明、离职证明）
+# 个税模拟器下载与演示｜全套入职证明材料示例（含社保证明、离职证明、银行流水等）
 
 **Mou652 个人所得税模拟器**（也称**个人税费模拟器**）是一款非官方的个税 App 模拟器，支持安卓手机（Android）和苹果手机（iPhone / iOS）。用虚构资料就能演示年度查询、收入纳税明细和每月工资薪金，无需登录真实税务账号。
 
@@ -55,7 +55,7 @@
     <th align="center">我的 · 模拟演示</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/android-home-new-year.png?v=351fa1c7671e" width="300" alt="个税模拟器元旦红首页，华为安卓真机模拟演示"></td>
+    <td align="center"><img src="docs/images/android-home-new-year.png?v=7596799c1499" width="300" alt="个税模拟器元旦红首页，华为安卓真机模拟演示"></td>
     <td align="center"><img src="docs/images/demo-home.png?v=1ad857338a3e" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
     <td align="center"><img src="docs/images/demo-mine.png?v=e714858744a0" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
   </tr>
