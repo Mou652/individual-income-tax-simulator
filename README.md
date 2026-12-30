@@ -30,6 +30,12 @@
 
 ## 功能亮点
 
+**12 月 30 日更新｜元旦红上线，7 种外观随时切换**
+
+安卓和 iPhone 完整版已适配官方个人税费 App 的元旦、春节、五一、国庆等节日配色。默认是蓝色，选中「元旦」后，首页配图、年度汇算卡片和底部导航图标会一起换上新年红。
+
+打开「资料设置」，点「外观」下第一行「主题色」→「元旦」，立即生效。切换主题会保留已填资料。[对比元旦红和默认蓝](#界面预览)
+
 | 演示内容 | 操作入口与结果 |
 | --- | --- |
 | 设置虚构资料 | 在对应版本的资料设置入口填写演示姓名、任职单位、年度和月收入 |
@@ -40,7 +46,20 @@
 
 ## 界面预览
 
-做个税 App 教学演示时，可用第一组个税截图讲解收入汇总、年度筛选和单笔详情。第二组展示首页和个人中心。制作课件时请保留「模拟演示」标注。
+前两张可以对比元旦红和默认蓝，第一张来自华为安卓真机。第二组展示收入汇总、年度筛选和单笔详情。截图使用虚构资料，制作课件时请保留「模拟演示」标注。
+
+<table>
+  <tr>
+    <th align="center">元旦红首页 · 安卓真机演示</th>
+    <th align="center">默认蓝首页 · 模拟演示</th>
+    <th align="center">我的 · 模拟演示</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/android-home-new-year.png?v=351fa1c7671e" width="300" alt="个税模拟器元旦红首页，华为安卓真机模拟演示"></td>
+    <td align="center"><img src="docs/images/demo-home.png?v=1ad857338a3e" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
+    <td align="center"><img src="docs/images/demo-mine.png?v=e714858744a0" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
+  </tr>
+</table>
 
 <table>
   <tr>
@@ -52,17 +71,6 @@
     <td align="center"><img src="screenshots/income-preview.png?v=8f595ae81713" width="300" alt="个税模拟器：收入汇总与月度收入列表，数值为演示数据"></td>
     <td align="center"><img src="docs/images/demo-query.png?v=f227ca1e5a2c" width="300" alt="安卓版 2026 年度查询：个人所得税、增值税及附加税费"></td>
     <td align="center"><img src="docs/images/android-income-detail.png?v=01101f3e5470" width="300" alt="安卓个税模拟器：虚构收入纳税明细详情"></td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <th align="center">首页 · 模拟演示</th>
-    <th align="center">我的 · 模拟演示</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/images/demo-home.png?v=1ad857338a3e" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
-    <td align="center"><img src="docs/images/demo-mine.png?v=e714858744a0" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
   </tr>
 </table>
 

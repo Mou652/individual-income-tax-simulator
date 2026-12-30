@@ -270,7 +270,7 @@ video { width: 100%; max-height: calc(90dvh - 205px); display: block; margin-inl
 #screenshots .section-line { margin-bottom: 20px; }
 #screenshots h3 { font-size: 23px; letter-spacing: -.02em; }
 #screenshots .section-line span { font-size: 14px; color: var(--sub); }
-.screens { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 18px 14px; }
+.screens { display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 18px 14px; }
 .shot { display: flex; flex-direction: column; gap: 14px; min-width: 0; cursor: zoom-in; font-size: 14px; line-height: 1.5; font-weight: 500; }
 .thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 1084/2412; position: relative; border-radius: 12px; overflow: hidden; background: #f3f6fb; box-shadow: 0 3px 10px #132b580a; }
 .thumb:after { content: ''; position: absolute; inset: 0; border: 1px solid #17274314; border-radius: inherit; }
@@ -293,11 +293,11 @@ video { width: 100%; max-height: calc(90dvh - 205px); display: block; margin-inl
   .home .tool-meta .price { font-size: 25px; }
   .home .tool-info .desc { font-size: 13px; }
   .home .offer { padding: 25px 28px; }
-  .screens { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 24px; }
+  .screens { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
   .film { grid-template-columns: 40% 60%; padding: 24px 12px; }
   .film video { height: 370px; }
   .play-inline { font-size: 14px; min-width: 114px; }
-  .shot { gap: 11px; }
+  .shot { align-items: center; gap: 11px; }
   .thumb { max-width: 182px; }
 }
 @media (max-width:960px) {
@@ -350,11 +350,8 @@ video { width: 100%; max-height: calc(90dvh - 205px); display: block; margin-inl
   #screenshots .section-line { margin-bottom: 17px; }
   #screenshots h3 { font-size: 20px; }
   #screenshots .section-line span { font-size: 13px; }
-  .screens { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 19px 12px; }
+  .screens { gap: 19px 12px; }
   .shot { font-size: 13px; gap: 9px; }
-}
-@media (max-width:550px) {
-  .screens { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 14px; }
 }
 @media (max-width:370px) {
   .home .grid { gap: 10px; }
