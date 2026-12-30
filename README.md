@@ -139,7 +139,7 @@
 
 **Individual Income Tax Simulator** (China Personal Income Tax App Simulator) is an independent UI demo for Android and iPhone (iOS). It uses fictional data to demonstrate annual income queries and monthly salary details. It does not access tax accounts or file returns. The public Android APK only previews the activation screen. Contact the maintainer for iOS access.
 
-- [个人所得税模拟器中文介绍](https://geshui.moujc.cn/personal-income-tax-simulator.html) · [英文介绍 / English overview](https://geshui.moujc.cn/en/personal-income-tax-simulator.html) · [Gitee 镜像](https://gitee.com/MouJC/geshui-simulator)（访问可能受限）
+- [个人所得税模拟器中文介绍](https://geshui.moujc.cn/personal-income-tax-simulator.html) · [英文介绍 / English overview](https://geshui.moujc.cn/en/personal-income-tax-simulator.html) · [Gitee 镜像](https://gitee.com/MouJC/geshui-simulator)
 - [安卓版设备与版本说明](repository/android.md) · [iPhone / iOS 版本与操作说明](docs/ios.md) · [个税工具对比与使用场景](repository/alternatives.md)
 - [国内阅读入口和中文教程](GITEE.md) · [使用问题排查](docs/guides/troubleshooting.md)
 - [产品官网](https://geshui.moujc.cn/) · [GitHub Issues](https://github.com/Mou652/individual-income-tax-simulator/issues) · [资料发布记录](https://github.com/Mou652/individual-income-tax-simulator/releases)
