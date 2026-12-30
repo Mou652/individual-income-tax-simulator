@@ -6,7 +6,7 @@
 
 安卓下载包仅展示激活页。需要视频中的完整功能，请联系 QQ **2430239942**。
 
-**[iOS 下载说明（iPhone）](docs/ios.md)** · GitHub 未提供 iOS 安装包。请联系 QQ **2430239942**，注明 iPhone 机型和 iOS 版本，获取安装指引。
+**[iOS 版（iPhone）](docs/ios.md)** 请联系 QQ **2430239942** 获取。
 
 这款非官方个税 App 模拟器涵盖 Android（安卓）和 iPhone（iOS）演示版本，用虚构资料展示年度查询、工资薪金与收入纳税明细。
 
@@ -17,8 +17,6 @@
 [Android 安卓安装与激活说明](https://geshui.moujc.cn/install_guide.html) · [iPhone / iOS 版本与操作说明](docs/ios.md)
 
 [个人所得税模拟器中文介绍](https://geshui.moujc.cn/personal-income-tax-simulator.html) · [英文介绍 / English overview](https://geshui.moujc.cn/en/personal-income-tax-simulator.html) · [Gitee 镜像](https://gitee.com/MouJC/geshui-simulator)
-
-咨询安装时请注明 Android 或 iPhone 机型和系统版本。
 
 ## 功能亮点
 
@@ -85,7 +83,7 @@
 
 ## 快速开始
 
-1. **确认适用版本**。Android 用户可查看安装与激活说明，iPhone 用户可查看 iOS 版本说明并向维护者确认获取方式。
+1. **确认适用版本**。Android 用户可查看安装与激活说明，iPhone 用户可查看 [iOS 版本说明](docs/ios.md)。
 2. **准备一组虚构资料**。按[演示资料设置教程](docs/guides/configure-demo-data.md)填写年度、月份和工资，预览后保存。
 3. **查询并核对月度记录**。按[收入纳税明细教程](docs/guides/income-details-demo.md)选择已保存数据的年度与所得类型，再查看汇总和单笔明细。
 
@@ -95,7 +93,7 @@
 
 安卓用户可在 [GitHub Releases 下载个人所得税模拟器 APK](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)，适用于 Android 8.0 及以上系统。安装后可查看激活界面并复制维护者 QQ。
 
-iPhone 用户请查看 [iOS 版本与操作说明](docs/ios.md)，联系维护者获取适用版本。安卓 APK 无法在 iPhone 上安装。
+[iOS 版](docs/ios.md)请联系 QQ **2430239942** 获取。
 
 ### 个税模拟器 GitHub 仓库在哪里？
 

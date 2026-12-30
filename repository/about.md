@@ -6,7 +6,7 @@
 | --- | --- |
 | 可以演示什么 | 设置虚构姓名、任职单位、年度和月份，浏览演示收入汇总及月度记录 |
 | Android（安卓） | [个税模拟器 APK 下载](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)（激活页演示），查看[安卓版说明](android.md)及公开安装与激活指南 |
-| iPhone（iOS） | 查看 [iOS 下载说明与 iPhone 操作教程](../docs/ios.md)。GitHub 未提供 iOS 安装包，请联系维护者并注明机型和系统版本 |
+| iPhone（iOS） | [iOS 版](../docs/ios.md)请联系 QQ **2430239942** 获取 |
 | 数据来源 | 本机配置的虚构示例 |
 | 仓库内容 | 项目说明、截图、教程和安卓版下载入口。完整版本请联系维护者 QQ **2430239942** |
 
