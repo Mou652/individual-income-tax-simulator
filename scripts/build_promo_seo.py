@@ -51,6 +51,66 @@ def set_text(source, element_id, text):
     return result
 
 
+def homepage_faq(content):
+    """从同一份问答生成可展开的正文和搜索标记"""
+    icon = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M4 12h16M12 4v16"/></svg>')
+    rows = []
+    questions = []
+    for entry in content['faqs']:
+        title = entry['question']
+        if 'points' in entry:
+            # 注意事项保留在问答区首位，不作为问题提交
+            body = '<br>'.join(escape(point) for point in entry['points'])
+        else:
+            answer = entry['answer']
+            if entry.get('include_prices'):
+                prices = []
+                for product in content['products']:
+                    if not product.get('enabled', True) or product['price_cny'] is None:
+                        continue
+                    name = product['title'] + ('套餐' if product['kind'] == 'bundle' else '')
+                    prices.append(f"{name} {product['price_cny']} 元")
+                answer = '，'.join(prices) + '。' + answer
+            body = escape(answer)
+            questions.append({'@type': 'Question', 'name': title,
+                              'acceptedAnswer': {'@type': 'Answer', 'text': answer}})
+        rows.append(f'        <details><summary>{escape(title)}{icon}</summary><p>{body}</p></details>')
+    return '\n'.join(rows), questions
+
+
+def sync_homepage(content, application):
+    """同步首页问答和个税软件实体，保留原有品牌及产品目录"""
+    target = DOCS / 'index.html'
+    original = target.read_text(encoding='utf-8')
+    rows, questions = homepage_faq(content)
+    source, count = re.subn(r'(<div class="qa" id="faqList">).*?</div>',
+                            lambda m: m[1] + '\n' + rows + '\n      </div>', original, flags=re.S)
+    if count != 1:
+        raise ValueError('首页应有一个常见问题列表')
+
+    # 目录项与产品详情共用同一软件标识
+    script = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+    data = json.loads(script[1])
+    graph = data['@graph']
+    page = next(item for item in graph if item['@type'] == 'CollectionPage')
+    entries = page['mainEntity']['itemListElement']
+    tax = next(item for item in entries if item['url'] == application['url'])
+    tax['item'] = {'@id': application['@id']}
+    faq = {'@type': 'FAQPage', '@id': BASE + '#faq', 'url': BASE + '#faq',
+           'isPartOf': {'@id': page['@id']}, 'mainEntity': questions}
+    page['hasPart'] = {'@id': faq['@id']}
+    graph[:] = [item for item in graph if item.get('@id') not in (application['@id'], faq['@id'])]
+    graph.extend([application, faq])
+    markup = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    source = source[:script.start(1)] + markup + source[script.end(1):]
+    if source == original:
+        return False
+    target.write_text(source, encoding='utf-8')
+    return True
+
+
 def main():
     """生成产品规范页面并保留未修改教程的更新时间"""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -98,7 +158,11 @@ def main():
         if price is not None:
             entity['offers'] = {'@type': 'Offer', 'price': price, 'priceCurrency': 'CNY', 'url': canonical}
         if product['id'] == 'tax':
-            entity.update(operatingSystem=['Android', 'iOS'], applicationCategory='EducationalApplication', alternateName=['个人所得税模拟器', 'Geshui Simulator'])
+            entity.update(name='个税模拟器', operatingSystem=['Android', 'iOS'],
+                          applicationCategory='EducationalApplication',
+                          alternateName=['个人所得税模拟器', '个人税费模拟器', '个税 App 模拟器', 'Geshui Simulator'])
+            if sync_homepage(config['promo_content'], entity):
+                updated.add(BASE)
         page_name = product['seo_h1'] if product['id'] == 'tax' else product['seo_title']
         graph = {'@context': 'https://schema.org', '@graph': [entity, {'@type': 'WebPage', '@id': canonical + '#page', 'name': page_name, 'url': canonical, 'description': product['seo_description'], 'mainEntity': {'@id': entity['@id']}, 'isPartOf': {'@id': BASE + '#website'}}, {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': '灵活就业指导', 'item': BASE}, {'@type': 'ListItem', 'position': 2, 'name': product['seo_h1'], 'item': canonical}]}]}
         social = '<meta property="og:type" content="website"><meta property="og:title" content="' + escape(product['seo_title'], quote=True) + '"><meta property="og:description" content="' + escape(product['seo_description'], quote=True) + '"><meta property="og:url" content="' + canonical + '"><meta property="og:image" content="' + BASE + product['image_url'] + '">'

@@ -10,7 +10,9 @@
 
 例如，可以这样描述需求：“我使用安卓或 iPhone，机型与系统版本为……，希望配置一组虚构年度收入，录制从查询条件到月度明细的演示过程。”不需要发送真实姓名、证件号码或纳税记录。
 
-公开项目页提供功能介绍、界面截图和教程。本网站没有安装包下载链接，也没有税务账号登录或资料上传入口；全部教程均可直接阅读。
+想先看一遍操作，可以直接播放[安卓和 iPhone 演示视频](https://geshui.moujc.cn/#demo)。准备动手练习时，先了解[个税模拟器的功能](https://geshui.moujc.cn/product-tax.html)，再按设备查看[安卓安装说明](https://geshui.moujc.cn/install_guide.html#android)或[苹果安装说明](https://geshui.moujc.cn/install_guide.html#iphone)。
+
+教程可以直接阅读，无需登录税务账号或上传个人资料。
 
 ## 获取前先确认哪些信息？
 

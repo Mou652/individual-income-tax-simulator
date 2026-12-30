@@ -7,7 +7,6 @@
     up: 'M5 19 19 5M6 5h13v13',
     next: 'm9 5 7 7-7 7',
     prev: 'm15 5-7 7 7 7',
-    plus: 'M4 12h16M12 4v16',
     minus: 'M4 12h16',
     close: 'm5 5 14 14M19 5 5 19',
     info: 'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 11v5m0-9v.3',
@@ -269,48 +268,6 @@
     if (switching) dlg.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   }
 
-  const faqs = [
-    [
-      '可以查询本人的真实纳税记录吗？',
-      '不可以。这里使用虚构资料演示界面和操作，不接入税务系统。申报、退税或查询个人纳税记录，请使用官方渠道。',
-    ],
-    [
-      '个税 App 支持哪些设备？',
-      '支持安卓手机与 iPhone。两种设备的安装方式不同，都需要联网激活。购买前可以先观看对应设备的操作录屏。',
-    ],
-    [
-      '社保证明和离职证明的导出次数怎么算？',
-      '社保证明的激活码限一个地区，离职证明的激活码限一份证明。首次成功导出后的 24 小时内最多可导出 3 个版本，相同版本重复下载不扣次数。',
-    ],
-    [
-      '购买前可以先看哪些内容？',
-      '可以观看安卓与 iOS 的演示录屏、放大界面截图，或预览带水印的文档样张。个税 App 暂不提供试用。',
-    ],
-  ];
-  faqs.push(
-    [
-      '各品类的价格是多少？',
-      purchasable
-        .map((p) => p.name + ' ' + p.price + ' 元')
-        .join('，') + '。套餐包含个税 App、社保证明和离职证明。',
-    ],
-    [
-      '付款支持信用卡和花呗吗？',
-      '使用支付宝扫码付款，支持信用卡、花呗，具体可用方式以支付宝收银台显示为准。',
-    ],
-    [
-      '付款后如何获取激活码？',
-      '请联系 QQ 2430239942，发送付款截图并注明购买的品类。个税 App 请同时说明使用安卓手机还是 iPhone。',
-    ],
-    [
-      '入职素材处理如何咨询？',
-      '请先遮挡素材中的敏感信息，再联系 QQ 2430239942 并说明处理要求。',
-    ],
-  );
-
-  const usage = content.faqs.find((entry) => entry.question === '注意事项');
-  if (usage?.points) faqs.unshift([usage.question, usage.points.map(escapeText).join('<br>')]);
-
   // 收入明细有两张相同的图片，只显示一份
   const galleryShots = config.phone_images
     .filter((shot) => shot.image_url.split('?')[0] !== 'images/android-income-list.png')
@@ -335,9 +292,6 @@
     );
 
     $('#screenshotGrid').innerHTML = thumbs.join('');
-    $('#faqList').innerHTML = faqs
-      .map(([q, a]) => `<details><summary>${q}${ic('plus', 20)}</summary><p>${a}</p></details>`)
-      .join('');
     bindRecordings();
   }
   function bindRecordings() {

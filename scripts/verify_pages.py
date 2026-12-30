@@ -90,6 +90,43 @@ def visible_faq(container):
     return pairs
 
 
+def verify_homepage_markup(homepage, detail, content):
+    """核对首页问答、产品目录和详情页中的同一款软件"""
+    assert homepage.find('link', rel='describedby', href='/llms.txt'), 'Missing homepage llms.txt link'
+    robots = homepage.find('meta', name='robots')
+    assert len(robots) == 1 and set(robots[0].attrs['content'].split(',')) == {
+        'index', 'follow', 'max-image-preview:large', 'max-snippet:-1'
+    }, 'Incorrect homepage preview settings'
+
+    # 比较首屏源码中的折叠问答，排除第一项注意事项
+    scripts = homepage.find('script', type='application/ld+json')
+    assert len(scripts) == 1
+    graph = json.loads(scripts[0].text())['@graph']
+    page, = [node for node in graph if node['@type'] == 'CollectionPage']
+    faq, = [node for node in graph if node['@type'] == 'FAQPage']
+    assert faq['@id'] == faq['url'] == page['hasPart']['@id'] == BASE + '/#faq'
+    assert faq['isPartOf']['@id'] == page['@id']
+    rows = homepage.find(id='faq')[0].find('details')
+    visible = [(row.find('summary')[0].text(), row.find('p')[0].text()) for row in rows]
+    assert [title for title, _ in visible] == [entry['question'] for entry in content['faqs']]
+    assert visible[0] == ('注意事项', ''.join(content['faqs'][0]['points']))
+    assert len(visible) > 1 and visible[1:] == [
+        (entry['name'], entry['acceptedAnswer']['text']) for entry in faq['mainEntity']
+    ], 'Homepage FAQ differs from visible answers'
+
+    # 详情与首页必须指向相同的产品、平台和价格
+    app, = [node for node in graph if node['@type'] == 'SoftwareApplication']
+    detail_graph = json.loads(detail.find('script', type='application/ld+json')[0].text())['@graph']
+    assert [item for item in detail_graph if item['@type'] == 'SoftwareApplication'] == [app]
+    assert app['@id'] == BASE + '/product-tax.html#product' and app['name'] == '个税模拟器'
+    assert {'个人税费模拟器', '个人所得税模拟器', '个税 App 模拟器'} <= set(app['alternateName'])
+    assert app['operatingSystem'] == ['Android', 'iOS'] and app['applicationCategory'] == 'EducationalApplication'
+    assert app['offers']['price'] == next(p['price_cny'] for p in content['products'] if p['id'] == 'tax')
+    entry, = [item for item in page['mainEntity']['itemListElement'] if item['url'] == app['url']]
+    assert entry['item']['@id'] == app['@id']
+    return len(faq['mainEntity'])
+
+
 def main():
     pages = json.loads((ROOT / 'content/pages.json').read_text())
     files = sorted(DOCS.rglob('*.html'))
@@ -170,6 +207,8 @@ def main():
         destinations = set()
         for anchor in tree.find('a'):
             url = urlsplit(urljoin(address, anchor.attrs.get('href', '')))
+            if anchor.text().strip() in ('使用教程', '全部个税演示教程'):
+                assert url.geturl() == BASE + '/guides/', prefix + ': wrong tutorial directory'
             if url.path.endswith('/index.html'):
                 url = url._replace(path=url.path[:-10])
             destination = url._replace(fragment='', query='').geturl()
@@ -249,6 +288,11 @@ def main():
         ('tax', 179), ('image-editing', None), ('social-insurance', 120), ('leave', 50), ('grand-slam', 288),
     ], 'Product order or prices differ'
     homepage = trees[DOCS / 'index.html']
+    faq_count += verify_homepage_markup(homepage, trees[DOCS / 'product-tax.html'], promo['promo_content'])
+    first_use = trees[DOCS / 'guides/getting-started.html']
+    first_links = {urljoin(BASE + '/guides/getting-started.html', node.attrs['href']) for node in first_use.find('a')}
+    for path in ('/product-tax.html', '/install_guide.html#android', '/install_guide.html#iphone', '/#demo'):
+        assert BASE + path in first_links, 'Missing first-use link: ' + path
     for name in ('360-site-verification', 'sogou_site_verification'):
         tags = homepage.find('meta', name=name)
         assert len(tags) == 1 and tags[0].attrs.get('content'), name + ': missing verification'
