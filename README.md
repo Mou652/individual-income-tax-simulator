@@ -1,10 +1,12 @@
-# 个人所得税模拟器 · 个人税费模拟器 · 个税模拟器 · 个税 App 模拟器 · 社保证明 · 离职证明 · 安卓 APK 下载（Individual Income Tax Simulator）
+# 个人所得税模拟器 · 个人税费模拟器 · 个税模拟器 · 个税 App 模拟器 · 社保证明 · 离职证明 · 安卓 APK 和 iOS 下载说明（Individual Income Tax Simulator）
 
 这是一款非官方的个人所得税模拟器（个税模拟器、个人税费模拟器），用虚构数据演示个人所得税软件（个税软件）的年度查询和收入明细界面。
 
 **[个税模拟器安卓版 APK 下载（v3.2.2）](https://github.com/Mou652/individual-income-tax-simulator/releases/download/geshui-demo-v3.2.2/geshui-demo-v3.2.2.apk)** · [版本说明与校验文件](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)
 
-下载包仅展示激活页。需要视频中的完整功能，请联系 QQ **2430239942**。
+安卓下载包仅展示激活页。需要视频中的完整功能，请联系 QQ **2430239942**。
+
+**[iOS 下载说明（iPhone）](docs/ios.md)** · GitHub 未提供 iOS 安装包。请联系 QQ **2430239942**，注明 iPhone 机型和 iOS 版本，获取安装指引。
 
 这款非官方个税 App 模拟器涵盖 Android（安卓）和 iPhone（iOS）演示版本，用虚构资料展示年度查询、工资薪金与收入纳税明细。
 
@@ -91,7 +93,9 @@
 
 ### 个税模拟器在哪里下载？
 
-安卓用户可在 [GitHub Releases 下载个人所得税模拟器 APK](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)，适用于 Android 8.0 及以上系统。安装后可查看激活界面并复制维护者 QQ。iPhone 用户请查看 [iOS 版本与操作说明](docs/ios.md)。
+安卓用户可在 [GitHub Releases 下载个人所得税模拟器 APK](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)，适用于 Android 8.0 及以上系统。安装后可查看激活界面并复制维护者 QQ。
+
+iPhone 用户请查看 [iOS 版本与操作说明](docs/ios.md)，联系维护者获取适用版本。安卓 APK 无法在 iPhone 上安装。
 
 ### 个税模拟器 GitHub 仓库在哪里？
 
