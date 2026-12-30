@@ -66,6 +66,24 @@
   </tr>
 </table>
 
+## 社保证明演示
+
+社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。四川样图展示参保基本情况和历年缴费明细，北京样图展示单位变动记录和五险缴费明细。
+
+| 四川社保证明样图 | 北京社保证明样图 |
+| --- | --- |
+| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
+
+[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
+
+## 离职证明演示
+
+填写虚构的姓名、任职单位、职务和入离职日期，在线预览标准离职证明的单页 A4 版式，按授权导出 PDF。
+
+<img src="docs/images/leave-certificate-preview.png" width="360" alt="标准离职证明样图">
+
+[查看离职证明详情](https://geshui.moujc.cn/product-leave.html) · [打开离职证明工具](https://geshui.moujc.cn/leave-certificate/editor.html)
+
 ## 快速开始
 
 第一次做**个税 App 模拟操作练习**，可以从三个月的工资开始。下面用已激活的个税模拟器手机版做一次收入纳税明细查询演示。
@@ -145,24 +163,6 @@ GitHub 公开的 Android APK（v3.2.2）仅供预览。在个税模拟器激活�
 ### 个税模拟器源码可以直接编译成安卓和 iOS App 吗？
 
 不能。仓库公开了文档、网站代码和维护脚本，未提供可直接编译的完整 Android 或 iOS 客户端源码。
-
-## 社保证明演示
-
-社保证明工具可选择地区，使用虚构资料预览社保参保证明和缴费明细。四川样图展示参保基本情况和历年缴费明细，北京样图展示单位变动记录和五险缴费明细。
-
-| 四川社保证明样图 | 北京社保证明样图 |
-| --- | --- |
-| ![四川社保证明样图](docs/images/social-insurance-sichuan.png) | ![北京社保证明样图](docs/images/social-insurance-beijing.png) |
-
-[查看社保证明详情](https://geshui.moujc.cn/product-social-insurance.html) · [打开社保证明工具](https://geshui.moujc.cn/social-insurance/editor.html)
-
-## 离职证明演示
-
-填写虚构的姓名、任职单位、职务和入离职日期，在线预览标准离职证明的单页 A4 版式，按授权导出 PDF。
-
-<img src="docs/images/leave-certificate-preview.png" width="360" alt="标准离职证明样图">
-
-[查看离职证明详情](https://geshui.moujc.cn/product-leave.html) · [打开离职证明工具](https://geshui.moujc.cn/leave-certificate/editor.html)
 
 ## 项目说明
 
