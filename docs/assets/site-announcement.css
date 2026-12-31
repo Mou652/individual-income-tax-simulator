@@ -102,6 +102,20 @@ html:has(.site-announcement[open]) { overflow: hidden; }
   content: '';
 }
 
+.site-announcement-content .site-announcement-feature {
+  border-color: #ffc9c4;
+  background: #fff4f3;
+  color: #cf1b20;
+  font-size: 17px;
+}
+
+.site-announcement-content .site-announcement-feature::before {
+  top: 20px;
+  background: currentColor;
+}
+
+.site-announcement-feature strong { font-weight: 750; }
+
 .site-announcement-content p {
   margin: 3px 0 0;
   color: #465e7b;
