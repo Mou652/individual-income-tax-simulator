@@ -29,7 +29,10 @@
       title: 'Tax Simulator Update',
       platforms: 'Android and iOS',
       version: 'The demo now follows the design of 个人税费 2.3.8.',
-      feature: 'Now matches the official app’s red New Year’s Day theme',
+      features: [
+        'Now matches the official app’s red New Year’s Day theme',
+        'Now supports the latest 2027 version',
+      ],
       note: 'Independent educational demo.',
       close: 'Close announcement',
       confirm: 'Got it',
@@ -37,7 +40,10 @@
       title: '个税 App 更新公告',
       platforms: '安卓与 iOS 同步更新',
       version: '已适配「个人税费」2.3.8 版界面。',
-      feature: '已适配官方元旦主题红色',
+      features: [
+        '已适配官方元旦主题红色',
+        '已适配最新2027版本',
+      ],
       note: '本应用为非官方教学演示。',
       close: '关闭公告',
       confirm: '知道了',
@@ -55,7 +61,7 @@
         <div class="site-announcement-content">
           <ul>
             <li><strong>${copy.platforms}</strong><p class="site-announcement-version">${copy.version}</p></li>
-            <li class="site-announcement-feature"><strong>${copy.feature}</strong></li>
+            ${copy.features.map(feature => `<li class="site-announcement-feature"><strong>${feature}</strong></li>`).join('')}
           </ul>
           <p class="site-announcement-note">${copy.note}</p>
           <button class="site-announcement-confirm" type="submit" autofocus>${copy.confirm}</button>
