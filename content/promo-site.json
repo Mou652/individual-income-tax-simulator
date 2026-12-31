@@ -108,7 +108,7 @@
             {
               "type": "image",
               "attrs": {
-                "src": "images/demo-home.png?v=1ad857338a3e",
+                "src": "images/demo-home.png?v=8388ca3191cd",
                 "alt": "个税模拟器首页，来自维护者 GitHub 的高清截图",
                 "caption": "首页功能入口 · 虚构资料示例",
                 "width": 60,
@@ -693,11 +693,11 @@
   },
   "phone_images": [
     {
-      "image_url": "images/android-home-new-year.png?v=e0e1088b5dfe",
+      "image_url": "images/android-home-new-year.png?v=1bc3acd3b297",
       "title": "元旦红首页"
     },
     {
-      "image_url": "images/demo-home.png?v=1ad857338a3e",
+      "image_url": "images/demo-home.png?v=8388ca3191cd",
       "title": "默认蓝首页"
     },
     {

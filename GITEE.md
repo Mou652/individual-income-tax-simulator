@@ -37,7 +37,7 @@
   </tr>
   <tr><th>安卓首页 · 模拟演示</th><th>明细详情 · 虚构示例</th></tr>
   <tr>
-    <td><img src="docs/images/demo-home.png?v=1ad857338a3e" width="280" alt="安卓个税模拟器：首页与年度汇算入口"></td>
+    <td><img src="docs/images/demo-home.png?v=8388ca3191cd" width="280" alt="安卓个税模拟器：首页与年度汇算入口"></td>
     <td><img src="docs/images/android-income-detail.png?v=01101f3e5470" width="280" alt="安卓个税模拟器：虚构收入纳税明细详情"></td>
   </tr>
 </table>

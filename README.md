@@ -55,8 +55,8 @@
     <th align="center">我的 · 模拟演示</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/android-home-new-year.png?v=e0e1088b5dfe" width="300" alt="个税模拟器元旦红首页，华为安卓真机模拟演示"></td>
-    <td align="center"><img src="docs/images/demo-home.png?v=1ad857338a3e" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
+    <td align="center"><img src="docs/images/android-home-new-year.png?v=1bc3acd3b297" width="300" alt="个税模拟器元旦红首页，华为安卓真机模拟演示"></td>
+    <td align="center"><img src="docs/images/demo-home.png?v=8388ca3191cd" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
     <td align="center"><img src="docs/images/demo-mine.png?v=e714858744a0" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
   </tr>
 </table>
