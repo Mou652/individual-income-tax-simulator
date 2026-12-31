@@ -24,9 +24,9 @@
 
 想对比个税模拟器安卓苹果双端的操作，可以直接播放下面两段**个人所得税模拟操作视频**。两段都用完整版本演示，先设置示例收入，再按年度查询，最后点开某个月的工资明细。
 
-| 安卓（Android）· 48 秒 | iPhone 个税模拟器（iOS）· 30 秒 |
+| 安卓（Android）· 47 秒 | iPhone 个税模拟器（iOS）· 41 秒 |
 | :---: | :---: |
-| https://github.com/user-attachments/assets/6eb9938d-8353-4469-a376-a35cfc540315 | https://github.com/user-attachments/assets/1bfb28b3-e125-45b2-9b18-76f93afef06f |
+| https://github.com/user-attachments/assets/165075ed-13a4-4c42-bcc8-ddb9cb8f85fc | https://github.com/user-attachments/assets/389857d0-1d78-4319-8bdc-1cb31d809093 |
 
 ## 功能亮点
 
@@ -114,11 +114,11 @@
 
 ### 个税模拟器安卓版下载后为什么只有激活页？
 
-GitHub 公开的 Android APK（v3.2.2）仅供预览。在个税模拟器激活页面可以复制维护者 QQ，不能输入激活码解锁完整功能。想先了解查询流程，可以看[安卓 48 秒操作演示](#安卓与-iphone-操作演示)。
+GitHub 公开的 Android APK（v3.2.2）仅供预览。在个税模拟器激活页面可以复制维护者 QQ，不能输入激活码解锁完整功能。想先了解查询流程，可以看[安卓 47 秒操作演示](#安卓与-iphone-操作演示)。
 
 ### 苹果手机有没有个税模拟器？iPhone 怎么下载？
 
-有。个税模拟器 iOS 版请联系 QQ **2430239942** 获取。苹果手机不使用安卓 APK。可先看 [iPhone 30 秒操作演示](#安卓与-iphone-操作演示)，再按[苹果版使用教程](docs/ios.md)核对机型和 iOS 版本。
+有。个税模拟器 iOS 版请联系 QQ **2430239942** 获取。苹果手机不使用安卓 APK。可先看 [iPhone 41 秒操作演示](#安卓与-iphone-操作演示)，再按[苹果版使用教程](docs/ios.md)核对机型和 iOS 版本。
 
 ### 个税模拟器免费吗？能试用完整功能吗？
 
