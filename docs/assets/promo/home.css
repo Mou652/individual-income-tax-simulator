@@ -270,7 +270,7 @@ video { width: 100%; max-height: calc(90dvh - 205px); display: block; margin-inl
 #screenshots .section-line { margin-bottom: 20px; }
 #screenshots h3 { font-size: 23px; letter-spacing: -.02em; }
 #screenshots .section-line span { font-size: 14px; color: var(--sub); }
-.screens { display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 18px 14px; }
+.screens { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 18px 14px; }
 .shot { display: flex; flex-direction: column; gap: 14px; min-width: 0; cursor: zoom-in; font-size: 14px; line-height: 1.5; font-weight: 500; }
 .thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 1084/2412; position: relative; border-radius: 12px; overflow: hidden; background: #f3f6fb; box-shadow: 0 3px 10px #132b580a; }
 .thumb:after { content: ''; position: absolute; inset: 0; border: 1px solid #17274314; border-radius: inherit; }

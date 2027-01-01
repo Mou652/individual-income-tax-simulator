@@ -46,18 +46,20 @@
 
 ## 界面预览
 
-前两张可以对比元旦红和默认蓝，第一张来自华为安卓真机。第二组展示收入汇总、年度筛选和单笔详情。截图使用虚构资料，制作课件时请保留「模拟演示」标注。
+前两张可以对比元旦红和默认蓝，第一张来自华为安卓真机。第三张展示已填报专项附加扣除的蓝色首页。第二组展示收入汇总、年度筛选和单笔详情。截图使用虚构资料，制作课件时请保留「模拟演示」标注。
 
 <table>
   <tr>
     <th align="center">元旦红首页 · 安卓真机演示</th>
     <th align="center">默认蓝首页 · 模拟演示</th>
+    <th align="center">专项附加扣除已填报 · 安卓真机演示</th>
     <th align="center">我的 · 模拟演示</th>
   </tr>
   <tr>
-    <td align="center"><img src="docs/images/android-home-new-year.png?v=1bc3acd3b297" width="300" alt="个税模拟器元旦红首页，华为安卓真机模拟演示"></td>
-    <td align="center"><img src="docs/images/demo-home.png?v=8388ca3191cd" width="300" alt="个税模拟器：首页功能入口与底部导航"></td>
-    <td align="center"><img src="docs/images/demo-mine.png?v=e714858744a0" width="300" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
+    <td align="center"><img src="docs/images/android-home-new-year.png?v=1bc3acd3b297" width="225" alt="个税模拟器元旦红首页，华为安卓真机模拟演示"></td>
+    <td align="center"><img src="docs/images/demo-home.png?v=8388ca3191cd" width="225" alt="个税模拟器：首页功能入口与底部导航"></td>
+    <td align="center"><img src="docs/images/android-home-deductions.png?v=c71b67141d3d" width="225" alt="华为安卓真机演示：默认蓝首页显示已填报 2 项专项附加扣除"></td>
+    <td align="center"><img src="docs/images/demo-mine.png?v=e714858744a0" width="225" alt="个税模拟器：个人中心及已遮罩的演示识别号"></td>
   </tr>
 </table>
 

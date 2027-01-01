@@ -771,6 +771,10 @@ window.MOU_PROMO_CONFIG = {
       "title": "默认蓝首页"
     },
     {
+      "image_url": "images/android-home-deductions.png?v=c71b67141d3d",
+      "title": "专项附加扣除已填报"
+    },
+    {
       "image_url": "images/demo-income.png?v=8f595ae81713",
       "title": "收入纳税明细"
     },
