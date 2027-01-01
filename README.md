@@ -14,7 +14,9 @@
 
 **完整版已适配 2027 新版个税 App 界面，支持 [7 种主题](#功能亮点)。**
 
-**[个税模拟器安卓版 APK 下载（v3.2.2）](https://github.com/Mou652/individual-income-tax-simulator/releases/download/geshui-demo-v3.2.2/geshui-demo-v3.2.2.apk)** · Android 8.0 及以上 · [版本说明与校验文件](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)
+**[个税模拟器安卓版演示 APK 下载](https://github.com/Mou652/individual-income-tax-simulator/releases/download/geshui-demo-v3.2.3/geshui-demo-v3.2.3.apk)** · Android 8.0 及以上 · [v3.2.3 发行说明与校验文件](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.3)
+
+2027 年 1 月 2 日发布的 v3.2.3 沿用 v3.2.2 演示包，已安装的用户无需重装。
 
 安卓公开下载包**仅展示激活页，不支持实际激活**。需要视频中的完整功能，请联系 QQ **2430239942**。
 
@@ -108,15 +110,15 @@
 
 ### 个税模拟器在哪里下载？
 
-安卓手机可从 [GitHub Releases 的个人所得税模拟器下载页](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)获取激活页演示包。苹果手机请按 [iOS 下载说明](docs/ios.md)联系维护者。只想了解完整的查询流程，可以直接[看安卓和 iPhone 操作视频](#安卓与-iphone-操作演示)，无需安装。
+安卓手机可从 [GitHub Releases 的个人所得税模拟器下载页](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.3)获取激活页演示包。苹果手机请按 [iOS 下载说明](docs/ios.md)联系维护者。只想了解完整的查询流程，可以直接[看安卓和 iPhone 操作视频](#安卓与-iphone-操作演示)，无需安装。
 
 ### 个税模拟器安卓系统要求是什么？
 
-公开的个税模拟器 APK（v3.2.2）需要 Android 8.0 及以上。旧手机可以先在「设置」里查看 Android 版本，再核对[安卓版设备与版本说明](repository/android.md)和[安装包校验文件](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.2)。
+公开的个税模拟器 APK 需要 Android 8.0 及以上。旧手机可以先在「设置」里查看 Android 版本，再核对[安卓版设备与版本说明](repository/android.md)和[安装包校验文件](https://github.com/Mou652/individual-income-tax-simulator/releases/tag/geshui-demo-v3.2.3)。
 
 ### 个税模拟器安卓版下载后为什么只有激活页？
 
-GitHub 公开的 Android APK（v3.2.2）仅供预览。在个税模拟器激活页面可以复制维护者 QQ，不能输入激活码解锁完整功能。想先了解查询流程，可以看[安卓 47 秒操作演示](#安卓与-iphone-操作演示)。
+GitHub 公开的 Android APK 仅供预览。在个税模拟器激活页面可以复制维护者 QQ，不能输入激活码解锁完整功能。想先了解查询流程，可以看[安卓 47 秒操作演示](#安卓与-iphone-操作演示)。
 
 ### 苹果手机有没有个税模拟器？iPhone 怎么下载？
 
